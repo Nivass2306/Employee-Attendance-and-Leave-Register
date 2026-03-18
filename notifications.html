@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notification Center – EmpTrack</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .notif-page-grid { display: grid; grid-template-columns: 280px 1fr; gap: 24px; align-items: start; }
+    .notif-sidebar { background: var(--bg-card); border-radius: var(--radius-lg); border: 1px solid var(--border); padding: 16px; position: sticky; top: 90px; }
+    .notif-nav { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+    .sn-item { padding: 12px 16px; border-radius: var(--radius-md); font-weight: 500; font-size: 0.95rem; color: var(--text-secondary); cursor: pointer; transition: 0.2s; display: flex; justify-content: space-between; align-items: center; border-left: 3px solid transparent; }
+    .sn-item:hover { background: rgba(255,255,255,0.03); color: var(--text-primary); }
+    .sn-item.active { background: rgba(99,102,241,0.1); color: var(--primary); border-left-color: var(--primary); }
+    
+    .list-container { background: var(--bg-card); border-radius: var(--radius-lg); border: 1px solid var(--border); overflow: hidden; }
+    .nc-header { padding: 16px 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.02); }
+    
+    .nc-item { padding: 20px 24px; border-bottom: 1px solid var(--border); transition: 0.2s; display: flex; gap: 16px; position: relative; }
+    .nc-item:last-child { border-bottom: none; }
+    .nc-item:hover { background: rgba(255,255,255,0.02); }
+    .nc-item.unread { background: rgba(99,102,241,0.04); }
+    .nc-item.unread::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--primary); }
+    
+    .pref-row { display: flex; justify-content: space-between; align-items: center; padding: 16px; border-bottom: 1px solid var(--border); }
+    .pref-row:last-child { border-bottom: none; }
+    .switch { position: relative; display: inline-block; width: 44px; height: 24px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(255,255,255,0.1); transition: .4s; border-radius: 34px; border: 1px solid var(--border); }
+    .slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 3px; bottom: 3px; background-color: var(--text-muted); transition: .4s; border-radius: 50%; }
+    input:checked + .slider { background-color: var(--primary); border-color: var(--primary); }
+    input:checked + .slider:before { transform: translateX(20px); background-color: white; }
+  </style>
+    <!-- PREMIUM UX LIBRARIES -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
+    <link rel="stylesheet" type="text/css" href="https://npmcdn.com/flatpickr/dist/themes/dark.css">
+    <style>
+      .dataTables_wrapper { border:1px solid rgba(255,255,255,0.05); padding:10px; border-radius:12px; background:var(--bg-card); color:var(--text-primary); }
+      .dataTables_wrapper .dataTables_length, .dataTables_wrapper .dataTables_filter, .dataTables_wrapper .dataTables_info, .dataTables_wrapper .dataTables_processing, .dataTables_wrapper .dataTables_paginate { color: var(--text-primary); margin-bottom:10px; }
+      table.dataTable tbody tr { background-color: transparent !important; }
+      .swal2-popup { font-family: 'Inter', sans-serif !important; border: 1px solid rgba(99,102,241,0.3) !important; border-radius: 16px !important; }
+      .flatpickr-calendar { box-shadow: 0 10px 40px rgba(0,0,0,0.8) !important; border: 1px solid var(--primary-light) !important; }
+    </style>
+</head>
+<body class="app-body">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo-icon"><i class="fas fa-fingerprint"></i></div>
+      <div>
+        <div class="sidebar-title">EmpTrack</div>
+        <div class="sidebar-subtitle">Employee Portal</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav" id="sidebarNav"></nav>
+    <div class="sidebar-user" id="sidebarUser">
+      <div class="user-avatar" id="sidebarAvatar"></div>
+      <div class="user-info">
+        <div class="user-name" id="sidebarName">Loading...</div>
+        <div class="user-role" id="sidebarRole"></div>
+      </div>
+      <span class="role-badge" id="sidebarRoleBadge"></span>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="topbar-btn" id="mobileMenuBtn" style="display:none;" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+        <div>
+          <div class="page-title">Notification Center</div>
+          <div class="breadcrumb">Home / Communications</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="session-timer" id="sessionTimer"><i class="fas fa-clock"></i><span>Session: <span id="sessionTimerDisplay">30:00</span></span></div>
+        <div class="topbar-user" onclick="window.location.href='profile.html'">
+          <div class="topbar-avatar" id="topbarAvatar"></div>
+          <span class="topbar-username" id="topbarName"></span>
+          <i class="fas fa-chevron-down" style="font-size:0.7rem;color:var(--text-muted);"></i>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <div class="notif-page-grid">
+        <div class="notif-sidebar">
+          <div class="notif-nav">
+             <div class="sn-item active" onclick="switchNav('all', this)">
+               <div><i class="fas fa-inbox" style="margin-right:10px;"></i> All Activity</div>
+               <span class="nav-badge" id="badgeAll">0</span>
+             </div>
+             <div class="sn-item" onclick="switchNav('announcements', this)">
+               <div><i class="fas fa-bullhorn" style="margin-right:10px;"></i> Announcements</div>
+               <span class="nav-badge" style="background:var(--success);" id="badgeAnc">0</span>
+             </div>
+             <div class="sn-item" onclick="switchNav('preferences', this)">
+               <div><i class="fas fa-sliders" style="margin-right:10px;"></i> Preferences</div>
+             </div>
+          </div>
+          
+          <div style="padding:16px; background:rgba(99,102,241,0.05); border:1px dashed rgba(99,102,241,0.3); border-radius:var(--radius-md);">
+            <div style="font-weight:600;font-size:0.9rem;margin-bottom:8px;color:var(--primary);"><i class="fas fa-mobile-screen"></i> Push Active</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);">Your browser is configured to receive Real-Time WebSocket notifications.</div>
+          </div>
+        </div>
+
+        <div>
+          <div id="tab-all" class="list-container view-pane">
+            <div class="nc-header">
+              <h3 style="font-size:1.1rem;">Recent Activity</h3>
+              <div style="display:flex;gap:12px;">
+                <button class="btn btn-sm btn-outline" onclick="window.markAllRead()"><i class="fas fa-check-double"></i> Mark All Read</button>
+                <button class="btn btn-sm btn-outline" style="border-color:#ef4444;color:#ef4444;" onclick="clearNotifications()"><i class="fas fa-trash"></i> Clear</button>
+              </div>
+            </div>
+            <div id="mainNotifList" style="min-height:300px;">
+               <!-- JS populated -->
+            </div>
+          </div>
+
+          <div id="tab-announcements" class="list-container view-pane" style="display:none;">
+            <div class="nc-header">
+              <h3 style="font-size:1.1rem;">Official Announcements</h3>
+            </div>
+            <div style="padding:24px;">
+              <div id="announcementList">
+                 <!-- JS populated -->
+              </div>
+            </div>
+          </div>
+
+          <div id="tab-preferences" class="list-container view-pane" style="display:none;">
+            <div class="nc-header">
+              <h3 style="font-size:1.1rem;">Notification Delivery Preferences</h3>
+            </div>
+            <div style="padding:16px 24px;">
+              <div class="pref-row">
+                <div>
+                  <div style="font-weight:600;font-size:0.95rem;">Leave Request Updates</div>
+                  <div style="font-size:0.8rem;color:var(--text-muted);">Receive alerts when your leave requests are approved or rejected.</div>
+                </div>
+                <div style="display:flex;gap:16px;align-items:center;">
+                  <span style="font-size:0.8rem;color:var(--text-secondary);"><i class="fas fa-envelope"></i> Email</span>
+                  <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+                </div>
+              </div>
+              
+              <div class="pref-row">
+                <div>
+                  <div style="font-weight:600;font-size:0.95rem;">Approvers: Direct Report Requests</div>
+                  <div style="font-size:0.8rem;color:var(--text-muted);">Receive alerts when your team submits requests bridging your queue.</div>
+                </div>
+                <div style="display:flex;gap:16px;align-items:center;">
+                  <span style="font-size:0.8rem;color:var(--text-secondary);"><i class="fas fa-envelope"></i> Email</span>
+                  <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+                </div>
+              </div>
+              
+              <div class="pref-row">
+                <div>
+                  <div style="font-weight:600;font-size:0.95rem;">System Announcements</div>
+                  <div style="font-size:0.8rem;color:var(--text-muted);">Global broadcasts and department-specific alerts.</div>
+                </div>
+                <div style="display:flex;gap:16px;align-items:center;">
+                  <span style="font-size:0.8rem;color:var(--text-secondary);"><i class="fas fa-bell"></i> Push</span>
+                  <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+                </div>
+              </div>
+
+              <div class="pref-row">
+                <div>
+                  <div style="font-weight:600;font-size:0.95rem;">Automated Reminders</div>
+                  <div style="font-size:0.8rem;color:var(--text-muted);">Daily attendance anomalies and upcoming leave balance alerts.</div>
+                </div>
+                <div style="display:flex;gap:16px;align-items:center;">
+                  <span style="font-size:0.8rem;color:var(--text-secondary);"><i class="fas fa-envelope"></i> Email</span>
+                  <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/notifications-page.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,2647 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Code coverage report for attendance.js</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="prettify.css" />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+    
+<body>
+<div class='wrapper'>
+    <div class='pad1'>
+        <h1><a href="index.html">All files</a> attendance.js</h1>
+        <div class='clearfix'>
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Statements</span>
+                <span class='fraction'>0/513</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>0/261</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>0/58</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>0/424</span>
+            </div>
+        
+            
+        </div>
+        <p class="quiet">
+            Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
+        </p>
+        <template id="filterTemplate">
+            <div class="quiet">
+                Filter:
+                <input type="search" id="fileSearch">
+            </div>
+        </template>
+    </div>
+    <div class='status-line low'></div>
+    <pre><table class="coverage">
+<tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
+<a name='L2'></a><a href='#L2'>2</a>
+<a name='L3'></a><a href='#L3'>3</a>
+<a name='L4'></a><a href='#L4'>4</a>
+<a name='L5'></a><a href='#L5'>5</a>
+<a name='L6'></a><a href='#L6'>6</a>
+<a name='L7'></a><a href='#L7'>7</a>
+<a name='L8'></a><a href='#L8'>8</a>
+<a name='L9'></a><a href='#L9'>9</a>
+<a name='L10'></a><a href='#L10'>10</a>
+<a name='L11'></a><a href='#L11'>11</a>
+<a name='L12'></a><a href='#L12'>12</a>
+<a name='L13'></a><a href='#L13'>13</a>
+<a name='L14'></a><a href='#L14'>14</a>
+<a name='L15'></a><a href='#L15'>15</a>
+<a name='L16'></a><a href='#L16'>16</a>
+<a name='L17'></a><a href='#L17'>17</a>
+<a name='L18'></a><a href='#L18'>18</a>
+<a name='L19'></a><a href='#L19'>19</a>
+<a name='L20'></a><a href='#L20'>20</a>
+<a name='L21'></a><a href='#L21'>21</a>
+<a name='L22'></a><a href='#L22'>22</a>
+<a name='L23'></a><a href='#L23'>23</a>
+<a name='L24'></a><a href='#L24'>24</a>
+<a name='L25'></a><a href='#L25'>25</a>
+<a name='L26'></a><a href='#L26'>26</a>
+<a name='L27'></a><a href='#L27'>27</a>
+<a name='L28'></a><a href='#L28'>28</a>
+<a name='L29'></a><a href='#L29'>29</a>
+<a name='L30'></a><a href='#L30'>30</a>
+<a name='L31'></a><a href='#L31'>31</a>
+<a name='L32'></a><a href='#L32'>32</a>
+<a name='L33'></a><a href='#L33'>33</a>
+<a name='L34'></a><a href='#L34'>34</a>
+<a name='L35'></a><a href='#L35'>35</a>
+<a name='L36'></a><a href='#L36'>36</a>
+<a name='L37'></a><a href='#L37'>37</a>
+<a name='L38'></a><a href='#L38'>38</a>
+<a name='L39'></a><a href='#L39'>39</a>
+<a name='L40'></a><a href='#L40'>40</a>
+<a name='L41'></a><a href='#L41'>41</a>
+<a name='L42'></a><a href='#L42'>42</a>
+<a name='L43'></a><a href='#L43'>43</a>
+<a name='L44'></a><a href='#L44'>44</a>
+<a name='L45'></a><a href='#L45'>45</a>
+<a name='L46'></a><a href='#L46'>46</a>
+<a name='L47'></a><a href='#L47'>47</a>
+<a name='L48'></a><a href='#L48'>48</a>
+<a name='L49'></a><a href='#L49'>49</a>
+<a name='L50'></a><a href='#L50'>50</a>
+<a name='L51'></a><a href='#L51'>51</a>
+<a name='L52'></a><a href='#L52'>52</a>
+<a name='L53'></a><a href='#L53'>53</a>
+<a name='L54'></a><a href='#L54'>54</a>
+<a name='L55'></a><a href='#L55'>55</a>
+<a name='L56'></a><a href='#L56'>56</a>
+<a name='L57'></a><a href='#L57'>57</a>
+<a name='L58'></a><a href='#L58'>58</a>
+<a name='L59'></a><a href='#L59'>59</a>
+<a name='L60'></a><a href='#L60'>60</a>
+<a name='L61'></a><a href='#L61'>61</a>
+<a name='L62'></a><a href='#L62'>62</a>
+<a name='L63'></a><a href='#L63'>63</a>
+<a name='L64'></a><a href='#L64'>64</a>
+<a name='L65'></a><a href='#L65'>65</a>
+<a name='L66'></a><a href='#L66'>66</a>
+<a name='L67'></a><a href='#L67'>67</a>
+<a name='L68'></a><a href='#L68'>68</a>
+<a name='L69'></a><a href='#L69'>69</a>
+<a name='L70'></a><a href='#L70'>70</a>
+<a name='L71'></a><a href='#L71'>71</a>
+<a name='L72'></a><a href='#L72'>72</a>
+<a name='L73'></a><a href='#L73'>73</a>
+<a name='L74'></a><a href='#L74'>74</a>
+<a name='L75'></a><a href='#L75'>75</a>
+<a name='L76'></a><a href='#L76'>76</a>
+<a name='L77'></a><a href='#L77'>77</a>
+<a name='L78'></a><a href='#L78'>78</a>
+<a name='L79'></a><a href='#L79'>79</a>
+<a name='L80'></a><a href='#L80'>80</a>
+<a name='L81'></a><a href='#L81'>81</a>
+<a name='L82'></a><a href='#L82'>82</a>
+<a name='L83'></a><a href='#L83'>83</a>
+<a name='L84'></a><a href='#L84'>84</a>
+<a name='L85'></a><a href='#L85'>85</a>
+<a name='L86'></a><a href='#L86'>86</a>
+<a name='L87'></a><a href='#L87'>87</a>
+<a name='L88'></a><a href='#L88'>88</a>
+<a name='L89'></a><a href='#L89'>89</a>
+<a name='L90'></a><a href='#L90'>90</a>
+<a name='L91'></a><a href='#L91'>91</a>
+<a name='L92'></a><a href='#L92'>92</a>
+<a name='L93'></a><a href='#L93'>93</a>
+<a name='L94'></a><a href='#L94'>94</a>
+<a name='L95'></a><a href='#L95'>95</a>
+<a name='L96'></a><a href='#L96'>96</a>
+<a name='L97'></a><a href='#L97'>97</a>
+<a name='L98'></a><a href='#L98'>98</a>
+<a name='L99'></a><a href='#L99'>99</a>
+<a name='L100'></a><a href='#L100'>100</a>
+<a name='L101'></a><a href='#L101'>101</a>
+<a name='L102'></a><a href='#L102'>102</a>
+<a name='L103'></a><a href='#L103'>103</a>
+<a name='L104'></a><a href='#L104'>104</a>
+<a name='L105'></a><a href='#L105'>105</a>
+<a name='L106'></a><a href='#L106'>106</a>
+<a name='L107'></a><a href='#L107'>107</a>
+<a name='L108'></a><a href='#L108'>108</a>
+<a name='L109'></a><a href='#L109'>109</a>
+<a name='L110'></a><a href='#L110'>110</a>
+<a name='L111'></a><a href='#L111'>111</a>
+<a name='L112'></a><a href='#L112'>112</a>
+<a name='L113'></a><a href='#L113'>113</a>
+<a name='L114'></a><a href='#L114'>114</a>
+<a name='L115'></a><a href='#L115'>115</a>
+<a name='L116'></a><a href='#L116'>116</a>
+<a name='L117'></a><a href='#L117'>117</a>
+<a name='L118'></a><a href='#L118'>118</a>
+<a name='L119'></a><a href='#L119'>119</a>
+<a name='L120'></a><a href='#L120'>120</a>
+<a name='L121'></a><a href='#L121'>121</a>
+<a name='L122'></a><a href='#L122'>122</a>
+<a name='L123'></a><a href='#L123'>123</a>
+<a name='L124'></a><a href='#L124'>124</a>
+<a name='L125'></a><a href='#L125'>125</a>
+<a name='L126'></a><a href='#L126'>126</a>
+<a name='L127'></a><a href='#L127'>127</a>
+<a name='L128'></a><a href='#L128'>128</a>
+<a name='L129'></a><a href='#L129'>129</a>
+<a name='L130'></a><a href='#L130'>130</a>
+<a name='L131'></a><a href='#L131'>131</a>
+<a name='L132'></a><a href='#L132'>132</a>
+<a name='L133'></a><a href='#L133'>133</a>
+<a name='L134'></a><a href='#L134'>134</a>
+<a name='L135'></a><a href='#L135'>135</a>
+<a name='L136'></a><a href='#L136'>136</a>
+<a name='L137'></a><a href='#L137'>137</a>
+<a name='L138'></a><a href='#L138'>138</a>
+<a name='L139'></a><a href='#L139'>139</a>
+<a name='L140'></a><a href='#L140'>140</a>
+<a name='L141'></a><a href='#L141'>141</a>
+<a name='L142'></a><a href='#L142'>142</a>
+<a name='L143'></a><a href='#L143'>143</a>
+<a name='L144'></a><a href='#L144'>144</a>
+<a name='L145'></a><a href='#L145'>145</a>
+<a name='L146'></a><a href='#L146'>146</a>
+<a name='L147'></a><a href='#L147'>147</a>
+<a name='L148'></a><a href='#L148'>148</a>
+<a name='L149'></a><a href='#L149'>149</a>
+<a name='L150'></a><a href='#L150'>150</a>
+<a name='L151'></a><a href='#L151'>151</a>
+<a name='L152'></a><a href='#L152'>152</a>
+<a name='L153'></a><a href='#L153'>153</a>
+<a name='L154'></a><a href='#L154'>154</a>
+<a name='L155'></a><a href='#L155'>155</a>
+<a name='L156'></a><a href='#L156'>156</a>
+<a name='L157'></a><a href='#L157'>157</a>
+<a name='L158'></a><a href='#L158'>158</a>
+<a name='L159'></a><a href='#L159'>159</a>
+<a name='L160'></a><a href='#L160'>160</a>
+<a name='L161'></a><a href='#L161'>161</a>
+<a name='L162'></a><a href='#L162'>162</a>
+<a name='L163'></a><a href='#L163'>163</a>
+<a name='L164'></a><a href='#L164'>164</a>
+<a name='L165'></a><a href='#L165'>165</a>
+<a name='L166'></a><a href='#L166'>166</a>
+<a name='L167'></a><a href='#L167'>167</a>
+<a name='L168'></a><a href='#L168'>168</a>
+<a name='L169'></a><a href='#L169'>169</a>
+<a name='L170'></a><a href='#L170'>170</a>
+<a name='L171'></a><a href='#L171'>171</a>
+<a name='L172'></a><a href='#L172'>172</a>
+<a name='L173'></a><a href='#L173'>173</a>
+<a name='L174'></a><a href='#L174'>174</a>
+<a name='L175'></a><a href='#L175'>175</a>
+<a name='L176'></a><a href='#L176'>176</a>
+<a name='L177'></a><a href='#L177'>177</a>
+<a name='L178'></a><a href='#L178'>178</a>
+<a name='L179'></a><a href='#L179'>179</a>
+<a name='L180'></a><a href='#L180'>180</a>
+<a name='L181'></a><a href='#L181'>181</a>
+<a name='L182'></a><a href='#L182'>182</a>
+<a name='L183'></a><a href='#L183'>183</a>
+<a name='L184'></a><a href='#L184'>184</a>
+<a name='L185'></a><a href='#L185'>185</a>
+<a name='L186'></a><a href='#L186'>186</a>
+<a name='L187'></a><a href='#L187'>187</a>
+<a name='L188'></a><a href='#L188'>188</a>
+<a name='L189'></a><a href='#L189'>189</a>
+<a name='L190'></a><a href='#L190'>190</a>
+<a name='L191'></a><a href='#L191'>191</a>
+<a name='L192'></a><a href='#L192'>192</a>
+<a name='L193'></a><a href='#L193'>193</a>
+<a name='L194'></a><a href='#L194'>194</a>
+<a name='L195'></a><a href='#L195'>195</a>
+<a name='L196'></a><a href='#L196'>196</a>
+<a name='L197'></a><a href='#L197'>197</a>
+<a name='L198'></a><a href='#L198'>198</a>
+<a name='L199'></a><a href='#L199'>199</a>
+<a name='L200'></a><a href='#L200'>200</a>
+<a name='L201'></a><a href='#L201'>201</a>
+<a name='L202'></a><a href='#L202'>202</a>
+<a name='L203'></a><a href='#L203'>203</a>
+<a name='L204'></a><a href='#L204'>204</a>
+<a name='L205'></a><a href='#L205'>205</a>
+<a name='L206'></a><a href='#L206'>206</a>
+<a name='L207'></a><a href='#L207'>207</a>
+<a name='L208'></a><a href='#L208'>208</a>
+<a name='L209'></a><a href='#L209'>209</a>
+<a name='L210'></a><a href='#L210'>210</a>
+<a name='L211'></a><a href='#L211'>211</a>
+<a name='L212'></a><a href='#L212'>212</a>
+<a name='L213'></a><a href='#L213'>213</a>
+<a name='L214'></a><a href='#L214'>214</a>
+<a name='L215'></a><a href='#L215'>215</a>
+<a name='L216'></a><a href='#L216'>216</a>
+<a name='L217'></a><a href='#L217'>217</a>
+<a name='L218'></a><a href='#L218'>218</a>
+<a name='L219'></a><a href='#L219'>219</a>
+<a name='L220'></a><a href='#L220'>220</a>
+<a name='L221'></a><a href='#L221'>221</a>
+<a name='L222'></a><a href='#L222'>222</a>
+<a name='L223'></a><a href='#L223'>223</a>
+<a name='L224'></a><a href='#L224'>224</a>
+<a name='L225'></a><a href='#L225'>225</a>
+<a name='L226'></a><a href='#L226'>226</a>
+<a name='L227'></a><a href='#L227'>227</a>
+<a name='L228'></a><a href='#L228'>228</a>
+<a name='L229'></a><a href='#L229'>229</a>
+<a name='L230'></a><a href='#L230'>230</a>
+<a name='L231'></a><a href='#L231'>231</a>
+<a name='L232'></a><a href='#L232'>232</a>
+<a name='L233'></a><a href='#L233'>233</a>
+<a name='L234'></a><a href='#L234'>234</a>
+<a name='L235'></a><a href='#L235'>235</a>
+<a name='L236'></a><a href='#L236'>236</a>
+<a name='L237'></a><a href='#L237'>237</a>
+<a name='L238'></a><a href='#L238'>238</a>
+<a name='L239'></a><a href='#L239'>239</a>
+<a name='L240'></a><a href='#L240'>240</a>
+<a name='L241'></a><a href='#L241'>241</a>
+<a name='L242'></a><a href='#L242'>242</a>
+<a name='L243'></a><a href='#L243'>243</a>
+<a name='L244'></a><a href='#L244'>244</a>
+<a name='L245'></a><a href='#L245'>245</a>
+<a name='L246'></a><a href='#L246'>246</a>
+<a name='L247'></a><a href='#L247'>247</a>
+<a name='L248'></a><a href='#L248'>248</a>
+<a name='L249'></a><a href='#L249'>249</a>
+<a name='L250'></a><a href='#L250'>250</a>
+<a name='L251'></a><a href='#L251'>251</a>
+<a name='L252'></a><a href='#L252'>252</a>
+<a name='L253'></a><a href='#L253'>253</a>
+<a name='L254'></a><a href='#L254'>254</a>
+<a name='L255'></a><a href='#L255'>255</a>
+<a name='L256'></a><a href='#L256'>256</a>
+<a name='L257'></a><a href='#L257'>257</a>
+<a name='L258'></a><a href='#L258'>258</a>
+<a name='L259'></a><a href='#L259'>259</a>
+<a name='L260'></a><a href='#L260'>260</a>
+<a name='L261'></a><a href='#L261'>261</a>
+<a name='L262'></a><a href='#L262'>262</a>
+<a name='L263'></a><a href='#L263'>263</a>
+<a name='L264'></a><a href='#L264'>264</a>
+<a name='L265'></a><a href='#L265'>265</a>
+<a name='L266'></a><a href='#L266'>266</a>
+<a name='L267'></a><a href='#L267'>267</a>
+<a name='L268'></a><a href='#L268'>268</a>
+<a name='L269'></a><a href='#L269'>269</a>
+<a name='L270'></a><a href='#L270'>270</a>
+<a name='L271'></a><a href='#L271'>271</a>
+<a name='L272'></a><a href='#L272'>272</a>
+<a name='L273'></a><a href='#L273'>273</a>
+<a name='L274'></a><a href='#L274'>274</a>
+<a name='L275'></a><a href='#L275'>275</a>
+<a name='L276'></a><a href='#L276'>276</a>
+<a name='L277'></a><a href='#L277'>277</a>
+<a name='L278'></a><a href='#L278'>278</a>
+<a name='L279'></a><a href='#L279'>279</a>
+<a name='L280'></a><a href='#L280'>280</a>
+<a name='L281'></a><a href='#L281'>281</a>
+<a name='L282'></a><a href='#L282'>282</a>
+<a name='L283'></a><a href='#L283'>283</a>
+<a name='L284'></a><a href='#L284'>284</a>
+<a name='L285'></a><a href='#L285'>285</a>
+<a name='L286'></a><a href='#L286'>286</a>
+<a name='L287'></a><a href='#L287'>287</a>
+<a name='L288'></a><a href='#L288'>288</a>
+<a name='L289'></a><a href='#L289'>289</a>
+<a name='L290'></a><a href='#L290'>290</a>
+<a name='L291'></a><a href='#L291'>291</a>
+<a name='L292'></a><a href='#L292'>292</a>
+<a name='L293'></a><a href='#L293'>293</a>
+<a name='L294'></a><a href='#L294'>294</a>
+<a name='L295'></a><a href='#L295'>295</a>
+<a name='L296'></a><a href='#L296'>296</a>
+<a name='L297'></a><a href='#L297'>297</a>
+<a name='L298'></a><a href='#L298'>298</a>
+<a name='L299'></a><a href='#L299'>299</a>
+<a name='L300'></a><a href='#L300'>300</a>
+<a name='L301'></a><a href='#L301'>301</a>
+<a name='L302'></a><a href='#L302'>302</a>
+<a name='L303'></a><a href='#L303'>303</a>
+<a name='L304'></a><a href='#L304'>304</a>
+<a name='L305'></a><a href='#L305'>305</a>
+<a name='L306'></a><a href='#L306'>306</a>
+<a name='L307'></a><a href='#L307'>307</a>
+<a name='L308'></a><a href='#L308'>308</a>
+<a name='L309'></a><a href='#L309'>309</a>
+<a name='L310'></a><a href='#L310'>310</a>
+<a name='L311'></a><a href='#L311'>311</a>
+<a name='L312'></a><a href='#L312'>312</a>
+<a name='L313'></a><a href='#L313'>313</a>
+<a name='L314'></a><a href='#L314'>314</a>
+<a name='L315'></a><a href='#L315'>315</a>
+<a name='L316'></a><a href='#L316'>316</a>
+<a name='L317'></a><a href='#L317'>317</a>
+<a name='L318'></a><a href='#L318'>318</a>
+<a name='L319'></a><a href='#L319'>319</a>
+<a name='L320'></a><a href='#L320'>320</a>
+<a name='L321'></a><a href='#L321'>321</a>
+<a name='L322'></a><a href='#L322'>322</a>
+<a name='L323'></a><a href='#L323'>323</a>
+<a name='L324'></a><a href='#L324'>324</a>
+<a name='L325'></a><a href='#L325'>325</a>
+<a name='L326'></a><a href='#L326'>326</a>
+<a name='L327'></a><a href='#L327'>327</a>
+<a name='L328'></a><a href='#L328'>328</a>
+<a name='L329'></a><a href='#L329'>329</a>
+<a name='L330'></a><a href='#L330'>330</a>
+<a name='L331'></a><a href='#L331'>331</a>
+<a name='L332'></a><a href='#L332'>332</a>
+<a name='L333'></a><a href='#L333'>333</a>
+<a name='L334'></a><a href='#L334'>334</a>
+<a name='L335'></a><a href='#L335'>335</a>
+<a name='L336'></a><a href='#L336'>336</a>
+<a name='L337'></a><a href='#L337'>337</a>
+<a name='L338'></a><a href='#L338'>338</a>
+<a name='L339'></a><a href='#L339'>339</a>
+<a name='L340'></a><a href='#L340'>340</a>
+<a name='L341'></a><a href='#L341'>341</a>
+<a name='L342'></a><a href='#L342'>342</a>
+<a name='L343'></a><a href='#L343'>343</a>
+<a name='L344'></a><a href='#L344'>344</a>
+<a name='L345'></a><a href='#L345'>345</a>
+<a name='L346'></a><a href='#L346'>346</a>
+<a name='L347'></a><a href='#L347'>347</a>
+<a name='L348'></a><a href='#L348'>348</a>
+<a name='L349'></a><a href='#L349'>349</a>
+<a name='L350'></a><a href='#L350'>350</a>
+<a name='L351'></a><a href='#L351'>351</a>
+<a name='L352'></a><a href='#L352'>352</a>
+<a name='L353'></a><a href='#L353'>353</a>
+<a name='L354'></a><a href='#L354'>354</a>
+<a name='L355'></a><a href='#L355'>355</a>
+<a name='L356'></a><a href='#L356'>356</a>
+<a name='L357'></a><a href='#L357'>357</a>
+<a name='L358'></a><a href='#L358'>358</a>
+<a name='L359'></a><a href='#L359'>359</a>
+<a name='L360'></a><a href='#L360'>360</a>
+<a name='L361'></a><a href='#L361'>361</a>
+<a name='L362'></a><a href='#L362'>362</a>
+<a name='L363'></a><a href='#L363'>363</a>
+<a name='L364'></a><a href='#L364'>364</a>
+<a name='L365'></a><a href='#L365'>365</a>
+<a name='L366'></a><a href='#L366'>366</a>
+<a name='L367'></a><a href='#L367'>367</a>
+<a name='L368'></a><a href='#L368'>368</a>
+<a name='L369'></a><a href='#L369'>369</a>
+<a name='L370'></a><a href='#L370'>370</a>
+<a name='L371'></a><a href='#L371'>371</a>
+<a name='L372'></a><a href='#L372'>372</a>
+<a name='L373'></a><a href='#L373'>373</a>
+<a name='L374'></a><a href='#L374'>374</a>
+<a name='L375'></a><a href='#L375'>375</a>
+<a name='L376'></a><a href='#L376'>376</a>
+<a name='L377'></a><a href='#L377'>377</a>
+<a name='L378'></a><a href='#L378'>378</a>
+<a name='L379'></a><a href='#L379'>379</a>
+<a name='L380'></a><a href='#L380'>380</a>
+<a name='L381'></a><a href='#L381'>381</a>
+<a name='L382'></a><a href='#L382'>382</a>
+<a name='L383'></a><a href='#L383'>383</a>
+<a name='L384'></a><a href='#L384'>384</a>
+<a name='L385'></a><a href='#L385'>385</a>
+<a name='L386'></a><a href='#L386'>386</a>
+<a name='L387'></a><a href='#L387'>387</a>
+<a name='L388'></a><a href='#L388'>388</a>
+<a name='L389'></a><a href='#L389'>389</a>
+<a name='L390'></a><a href='#L390'>390</a>
+<a name='L391'></a><a href='#L391'>391</a>
+<a name='L392'></a><a href='#L392'>392</a>
+<a name='L393'></a><a href='#L393'>393</a>
+<a name='L394'></a><a href='#L394'>394</a>
+<a name='L395'></a><a href='#L395'>395</a>
+<a name='L396'></a><a href='#L396'>396</a>
+<a name='L397'></a><a href='#L397'>397</a>
+<a name='L398'></a><a href='#L398'>398</a>
+<a name='L399'></a><a href='#L399'>399</a>
+<a name='L400'></a><a href='#L400'>400</a>
+<a name='L401'></a><a href='#L401'>401</a>
+<a name='L402'></a><a href='#L402'>402</a>
+<a name='L403'></a><a href='#L403'>403</a>
+<a name='L404'></a><a href='#L404'>404</a>
+<a name='L405'></a><a href='#L405'>405</a>
+<a name='L406'></a><a href='#L406'>406</a>
+<a name='L407'></a><a href='#L407'>407</a>
+<a name='L408'></a><a href='#L408'>408</a>
+<a name='L409'></a><a href='#L409'>409</a>
+<a name='L410'></a><a href='#L410'>410</a>
+<a name='L411'></a><a href='#L411'>411</a>
+<a name='L412'></a><a href='#L412'>412</a>
+<a name='L413'></a><a href='#L413'>413</a>
+<a name='L414'></a><a href='#L414'>414</a>
+<a name='L415'></a><a href='#L415'>415</a>
+<a name='L416'></a><a href='#L416'>416</a>
+<a name='L417'></a><a href='#L417'>417</a>
+<a name='L418'></a><a href='#L418'>418</a>
+<a name='L419'></a><a href='#L419'>419</a>
+<a name='L420'></a><a href='#L420'>420</a>
+<a name='L421'></a><a href='#L421'>421</a>
+<a name='L422'></a><a href='#L422'>422</a>
+<a name='L423'></a><a href='#L423'>423</a>
+<a name='L424'></a><a href='#L424'>424</a>
+<a name='L425'></a><a href='#L425'>425</a>
+<a name='L426'></a><a href='#L426'>426</a>
+<a name='L427'></a><a href='#L427'>427</a>
+<a name='L428'></a><a href='#L428'>428</a>
+<a name='L429'></a><a href='#L429'>429</a>
+<a name='L430'></a><a href='#L430'>430</a>
+<a name='L431'></a><a href='#L431'>431</a>
+<a name='L432'></a><a href='#L432'>432</a>
+<a name='L433'></a><a href='#L433'>433</a>
+<a name='L434'></a><a href='#L434'>434</a>
+<a name='L435'></a><a href='#L435'>435</a>
+<a name='L436'></a><a href='#L436'>436</a>
+<a name='L437'></a><a href='#L437'>437</a>
+<a name='L438'></a><a href='#L438'>438</a>
+<a name='L439'></a><a href='#L439'>439</a>
+<a name='L440'></a><a href='#L440'>440</a>
+<a name='L441'></a><a href='#L441'>441</a>
+<a name='L442'></a><a href='#L442'>442</a>
+<a name='L443'></a><a href='#L443'>443</a>
+<a name='L444'></a><a href='#L444'>444</a>
+<a name='L445'></a><a href='#L445'>445</a>
+<a name='L446'></a><a href='#L446'>446</a>
+<a name='L447'></a><a href='#L447'>447</a>
+<a name='L448'></a><a href='#L448'>448</a>
+<a name='L449'></a><a href='#L449'>449</a>
+<a name='L450'></a><a href='#L450'>450</a>
+<a name='L451'></a><a href='#L451'>451</a>
+<a name='L452'></a><a href='#L452'>452</a>
+<a name='L453'></a><a href='#L453'>453</a>
+<a name='L454'></a><a href='#L454'>454</a>
+<a name='L455'></a><a href='#L455'>455</a>
+<a name='L456'></a><a href='#L456'>456</a>
+<a name='L457'></a><a href='#L457'>457</a>
+<a name='L458'></a><a href='#L458'>458</a>
+<a name='L459'></a><a href='#L459'>459</a>
+<a name='L460'></a><a href='#L460'>460</a>
+<a name='L461'></a><a href='#L461'>461</a>
+<a name='L462'></a><a href='#L462'>462</a>
+<a name='L463'></a><a href='#L463'>463</a>
+<a name='L464'></a><a href='#L464'>464</a>
+<a name='L465'></a><a href='#L465'>465</a>
+<a name='L466'></a><a href='#L466'>466</a>
+<a name='L467'></a><a href='#L467'>467</a>
+<a name='L468'></a><a href='#L468'>468</a>
+<a name='L469'></a><a href='#L469'>469</a>
+<a name='L470'></a><a href='#L470'>470</a>
+<a name='L471'></a><a href='#L471'>471</a>
+<a name='L472'></a><a href='#L472'>472</a>
+<a name='L473'></a><a href='#L473'>473</a>
+<a name='L474'></a><a href='#L474'>474</a>
+<a name='L475'></a><a href='#L475'>475</a>
+<a name='L476'></a><a href='#L476'>476</a>
+<a name='L477'></a><a href='#L477'>477</a>
+<a name='L478'></a><a href='#L478'>478</a>
+<a name='L479'></a><a href='#L479'>479</a>
+<a name='L480'></a><a href='#L480'>480</a>
+<a name='L481'></a><a href='#L481'>481</a>
+<a name='L482'></a><a href='#L482'>482</a>
+<a name='L483'></a><a href='#L483'>483</a>
+<a name='L484'></a><a href='#L484'>484</a>
+<a name='L485'></a><a href='#L485'>485</a>
+<a name='L486'></a><a href='#L486'>486</a>
+<a name='L487'></a><a href='#L487'>487</a>
+<a name='L488'></a><a href='#L488'>488</a>
+<a name='L489'></a><a href='#L489'>489</a>
+<a name='L490'></a><a href='#L490'>490</a>
+<a name='L491'></a><a href='#L491'>491</a>
+<a name='L492'></a><a href='#L492'>492</a>
+<a name='L493'></a><a href='#L493'>493</a>
+<a name='L494'></a><a href='#L494'>494</a>
+<a name='L495'></a><a href='#L495'>495</a>
+<a name='L496'></a><a href='#L496'>496</a>
+<a name='L497'></a><a href='#L497'>497</a>
+<a name='L498'></a><a href='#L498'>498</a>
+<a name='L499'></a><a href='#L499'>499</a>
+<a name='L500'></a><a href='#L500'>500</a>
+<a name='L501'></a><a href='#L501'>501</a>
+<a name='L502'></a><a href='#L502'>502</a>
+<a name='L503'></a><a href='#L503'>503</a>
+<a name='L504'></a><a href='#L504'>504</a>
+<a name='L505'></a><a href='#L505'>505</a>
+<a name='L506'></a><a href='#L506'>506</a>
+<a name='L507'></a><a href='#L507'>507</a>
+<a name='L508'></a><a href='#L508'>508</a>
+<a name='L509'></a><a href='#L509'>509</a>
+<a name='L510'></a><a href='#L510'>510</a>
+<a name='L511'></a><a href='#L511'>511</a>
+<a name='L512'></a><a href='#L512'>512</a>
+<a name='L513'></a><a href='#L513'>513</a>
+<a name='L514'></a><a href='#L514'>514</a>
+<a name='L515'></a><a href='#L515'>515</a>
+<a name='L516'></a><a href='#L516'>516</a>
+<a name='L517'></a><a href='#L517'>517</a>
+<a name='L518'></a><a href='#L518'>518</a>
+<a name='L519'></a><a href='#L519'>519</a>
+<a name='L520'></a><a href='#L520'>520</a>
+<a name='L521'></a><a href='#L521'>521</a>
+<a name='L522'></a><a href='#L522'>522</a>
+<a name='L523'></a><a href='#L523'>523</a>
+<a name='L524'></a><a href='#L524'>524</a>
+<a name='L525'></a><a href='#L525'>525</a>
+<a name='L526'></a><a href='#L526'>526</a>
+<a name='L527'></a><a href='#L527'>527</a>
+<a name='L528'></a><a href='#L528'>528</a>
+<a name='L529'></a><a href='#L529'>529</a>
+<a name='L530'></a><a href='#L530'>530</a>
+<a name='L531'></a><a href='#L531'>531</a>
+<a name='L532'></a><a href='#L532'>532</a>
+<a name='L533'></a><a href='#L533'>533</a>
+<a name='L534'></a><a href='#L534'>534</a>
+<a name='L535'></a><a href='#L535'>535</a>
+<a name='L536'></a><a href='#L536'>536</a>
+<a name='L537'></a><a href='#L537'>537</a>
+<a name='L538'></a><a href='#L538'>538</a>
+<a name='L539'></a><a href='#L539'>539</a>
+<a name='L540'></a><a href='#L540'>540</a>
+<a name='L541'></a><a href='#L541'>541</a>
+<a name='L542'></a><a href='#L542'>542</a>
+<a name='L543'></a><a href='#L543'>543</a>
+<a name='L544'></a><a href='#L544'>544</a>
+<a name='L545'></a><a href='#L545'>545</a>
+<a name='L546'></a><a href='#L546'>546</a>
+<a name='L547'></a><a href='#L547'>547</a>
+<a name='L548'></a><a href='#L548'>548</a>
+<a name='L549'></a><a href='#L549'>549</a>
+<a name='L550'></a><a href='#L550'>550</a>
+<a name='L551'></a><a href='#L551'>551</a>
+<a name='L552'></a><a href='#L552'>552</a>
+<a name='L553'></a><a href='#L553'>553</a>
+<a name='L554'></a><a href='#L554'>554</a>
+<a name='L555'></a><a href='#L555'>555</a>
+<a name='L556'></a><a href='#L556'>556</a>
+<a name='L557'></a><a href='#L557'>557</a>
+<a name='L558'></a><a href='#L558'>558</a>
+<a name='L559'></a><a href='#L559'>559</a>
+<a name='L560'></a><a href='#L560'>560</a>
+<a name='L561'></a><a href='#L561'>561</a>
+<a name='L562'></a><a href='#L562'>562</a>
+<a name='L563'></a><a href='#L563'>563</a>
+<a name='L564'></a><a href='#L564'>564</a>
+<a name='L565'></a><a href='#L565'>565</a>
+<a name='L566'></a><a href='#L566'>566</a>
+<a name='L567'></a><a href='#L567'>567</a>
+<a name='L568'></a><a href='#L568'>568</a>
+<a name='L569'></a><a href='#L569'>569</a>
+<a name='L570'></a><a href='#L570'>570</a>
+<a name='L571'></a><a href='#L571'>571</a>
+<a name='L572'></a><a href='#L572'>572</a>
+<a name='L573'></a><a href='#L573'>573</a>
+<a name='L574'></a><a href='#L574'>574</a>
+<a name='L575'></a><a href='#L575'>575</a>
+<a name='L576'></a><a href='#L576'>576</a>
+<a name='L577'></a><a href='#L577'>577</a>
+<a name='L578'></a><a href='#L578'>578</a>
+<a name='L579'></a><a href='#L579'>579</a>
+<a name='L580'></a><a href='#L580'>580</a>
+<a name='L581'></a><a href='#L581'>581</a>
+<a name='L582'></a><a href='#L582'>582</a>
+<a name='L583'></a><a href='#L583'>583</a>
+<a name='L584'></a><a href='#L584'>584</a>
+<a name='L585'></a><a href='#L585'>585</a>
+<a name='L586'></a><a href='#L586'>586</a>
+<a name='L587'></a><a href='#L587'>587</a>
+<a name='L588'></a><a href='#L588'>588</a>
+<a name='L589'></a><a href='#L589'>589</a>
+<a name='L590'></a><a href='#L590'>590</a>
+<a name='L591'></a><a href='#L591'>591</a>
+<a name='L592'></a><a href='#L592'>592</a>
+<a name='L593'></a><a href='#L593'>593</a>
+<a name='L594'></a><a href='#L594'>594</a>
+<a name='L595'></a><a href='#L595'>595</a>
+<a name='L596'></a><a href='#L596'>596</a>
+<a name='L597'></a><a href='#L597'>597</a>
+<a name='L598'></a><a href='#L598'>598</a>
+<a name='L599'></a><a href='#L599'>599</a>
+<a name='L600'></a><a href='#L600'>600</a>
+<a name='L601'></a><a href='#L601'>601</a>
+<a name='L602'></a><a href='#L602'>602</a>
+<a name='L603'></a><a href='#L603'>603</a>
+<a name='L604'></a><a href='#L604'>604</a>
+<a name='L605'></a><a href='#L605'>605</a>
+<a name='L606'></a><a href='#L606'>606</a>
+<a name='L607'></a><a href='#L607'>607</a>
+<a name='L608'></a><a href='#L608'>608</a>
+<a name='L609'></a><a href='#L609'>609</a>
+<a name='L610'></a><a href='#L610'>610</a>
+<a name='L611'></a><a href='#L611'>611</a>
+<a name='L612'></a><a href='#L612'>612</a>
+<a name='L613'></a><a href='#L613'>613</a>
+<a name='L614'></a><a href='#L614'>614</a>
+<a name='L615'></a><a href='#L615'>615</a>
+<a name='L616'></a><a href='#L616'>616</a>
+<a name='L617'></a><a href='#L617'>617</a>
+<a name='L618'></a><a href='#L618'>618</a>
+<a name='L619'></a><a href='#L619'>619</a>
+<a name='L620'></a><a href='#L620'>620</a>
+<a name='L621'></a><a href='#L621'>621</a>
+<a name='L622'></a><a href='#L622'>622</a>
+<a name='L623'></a><a href='#L623'>623</a>
+<a name='L624'></a><a href='#L624'>624</a>
+<a name='L625'></a><a href='#L625'>625</a>
+<a name='L626'></a><a href='#L626'>626</a>
+<a name='L627'></a><a href='#L627'>627</a>
+<a name='L628'></a><a href='#L628'>628</a>
+<a name='L629'></a><a href='#L629'>629</a>
+<a name='L630'></a><a href='#L630'>630</a>
+<a name='L631'></a><a href='#L631'>631</a>
+<a name='L632'></a><a href='#L632'>632</a>
+<a name='L633'></a><a href='#L633'>633</a>
+<a name='L634'></a><a href='#L634'>634</a>
+<a name='L635'></a><a href='#L635'>635</a>
+<a name='L636'></a><a href='#L636'>636</a>
+<a name='L637'></a><a href='#L637'>637</a>
+<a name='L638'></a><a href='#L638'>638</a>
+<a name='L639'></a><a href='#L639'>639</a>
+<a name='L640'></a><a href='#L640'>640</a>
+<a name='L641'></a><a href='#L641'>641</a>
+<a name='L642'></a><a href='#L642'>642</a>
+<a name='L643'></a><a href='#L643'>643</a>
+<a name='L644'></a><a href='#L644'>644</a>
+<a name='L645'></a><a href='#L645'>645</a>
+<a name='L646'></a><a href='#L646'>646</a>
+<a name='L647'></a><a href='#L647'>647</a>
+<a name='L648'></a><a href='#L648'>648</a>
+<a name='L649'></a><a href='#L649'>649</a>
+<a name='L650'></a><a href='#L650'>650</a>
+<a name='L651'></a><a href='#L651'>651</a>
+<a name='L652'></a><a href='#L652'>652</a>
+<a name='L653'></a><a href='#L653'>653</a>
+<a name='L654'></a><a href='#L654'>654</a>
+<a name='L655'></a><a href='#L655'>655</a>
+<a name='L656'></a><a href='#L656'>656</a>
+<a name='L657'></a><a href='#L657'>657</a>
+<a name='L658'></a><a href='#L658'>658</a>
+<a name='L659'></a><a href='#L659'>659</a>
+<a name='L660'></a><a href='#L660'>660</a>
+<a name='L661'></a><a href='#L661'>661</a>
+<a name='L662'></a><a href='#L662'>662</a>
+<a name='L663'></a><a href='#L663'>663</a>
+<a name='L664'></a><a href='#L664'>664</a>
+<a name='L665'></a><a href='#L665'>665</a>
+<a name='L666'></a><a href='#L666'>666</a>
+<a name='L667'></a><a href='#L667'>667</a>
+<a name='L668'></a><a href='#L668'>668</a>
+<a name='L669'></a><a href='#L669'>669</a>
+<a name='L670'></a><a href='#L670'>670</a>
+<a name='L671'></a><a href='#L671'>671</a>
+<a name='L672'></a><a href='#L672'>672</a>
+<a name='L673'></a><a href='#L673'>673</a>
+<a name='L674'></a><a href='#L674'>674</a>
+<a name='L675'></a><a href='#L675'>675</a>
+<a name='L676'></a><a href='#L676'>676</a>
+<a name='L677'></a><a href='#L677'>677</a>
+<a name='L678'></a><a href='#L678'>678</a>
+<a name='L679'></a><a href='#L679'>679</a>
+<a name='L680'></a><a href='#L680'>680</a>
+<a name='L681'></a><a href='#L681'>681</a>
+<a name='L682'></a><a href='#L682'>682</a>
+<a name='L683'></a><a href='#L683'>683</a>
+<a name='L684'></a><a href='#L684'>684</a>
+<a name='L685'></a><a href='#L685'>685</a>
+<a name='L686'></a><a href='#L686'>686</a>
+<a name='L687'></a><a href='#L687'>687</a>
+<a name='L688'></a><a href='#L688'>688</a>
+<a name='L689'></a><a href='#L689'>689</a>
+<a name='L690'></a><a href='#L690'>690</a>
+<a name='L691'></a><a href='#L691'>691</a>
+<a name='L692'></a><a href='#L692'>692</a>
+<a name='L693'></a><a href='#L693'>693</a>
+<a name='L694'></a><a href='#L694'>694</a>
+<a name='L695'></a><a href='#L695'>695</a>
+<a name='L696'></a><a href='#L696'>696</a>
+<a name='L697'></a><a href='#L697'>697</a>
+<a name='L698'></a><a href='#L698'>698</a>
+<a name='L699'></a><a href='#L699'>699</a>
+<a name='L700'></a><a href='#L700'>700</a>
+<a name='L701'></a><a href='#L701'>701</a>
+<a name='L702'></a><a href='#L702'>702</a>
+<a name='L703'></a><a href='#L703'>703</a>
+<a name='L704'></a><a href='#L704'>704</a>
+<a name='L705'></a><a href='#L705'>705</a>
+<a name='L706'></a><a href='#L706'>706</a>
+<a name='L707'></a><a href='#L707'>707</a>
+<a name='L708'></a><a href='#L708'>708</a>
+<a name='L709'></a><a href='#L709'>709</a>
+<a name='L710'></a><a href='#L710'>710</a>
+<a name='L711'></a><a href='#L711'>711</a>
+<a name='L712'></a><a href='#L712'>712</a>
+<a name='L713'></a><a href='#L713'>713</a>
+<a name='L714'></a><a href='#L714'>714</a>
+<a name='L715'></a><a href='#L715'>715</a>
+<a name='L716'></a><a href='#L716'>716</a>
+<a name='L717'></a><a href='#L717'>717</a>
+<a name='L718'></a><a href='#L718'>718</a>
+<a name='L719'></a><a href='#L719'>719</a>
+<a name='L720'></a><a href='#L720'>720</a>
+<a name='L721'></a><a href='#L721'>721</a>
+<a name='L722'></a><a href='#L722'>722</a>
+<a name='L723'></a><a href='#L723'>723</a>
+<a name='L724'></a><a href='#L724'>724</a>
+<a name='L725'></a><a href='#L725'>725</a>
+<a name='L726'></a><a href='#L726'>726</a>
+<a name='L727'></a><a href='#L727'>727</a>
+<a name='L728'></a><a href='#L728'>728</a>
+<a name='L729'></a><a href='#L729'>729</a>
+<a name='L730'></a><a href='#L730'>730</a>
+<a name='L731'></a><a href='#L731'>731</a>
+<a name='L732'></a><a href='#L732'>732</a>
+<a name='L733'></a><a href='#L733'>733</a>
+<a name='L734'></a><a href='#L734'>734</a>
+<a name='L735'></a><a href='#L735'>735</a>
+<a name='L736'></a><a href='#L736'>736</a>
+<a name='L737'></a><a href='#L737'>737</a>
+<a name='L738'></a><a href='#L738'>738</a>
+<a name='L739'></a><a href='#L739'>739</a>
+<a name='L740'></a><a href='#L740'>740</a>
+<a name='L741'></a><a href='#L741'>741</a>
+<a name='L742'></a><a href='#L742'>742</a>
+<a name='L743'></a><a href='#L743'>743</a>
+<a name='L744'></a><a href='#L744'>744</a>
+<a name='L745'></a><a href='#L745'>745</a>
+<a name='L746'></a><a href='#L746'>746</a>
+<a name='L747'></a><a href='#L747'>747</a>
+<a name='L748'></a><a href='#L748'>748</a>
+<a name='L749'></a><a href='#L749'>749</a>
+<a name='L750'></a><a href='#L750'>750</a>
+<a name='L751'></a><a href='#L751'>751</a>
+<a name='L752'></a><a href='#L752'>752</a>
+<a name='L753'></a><a href='#L753'>753</a>
+<a name='L754'></a><a href='#L754'>754</a>
+<a name='L755'></a><a href='#L755'>755</a>
+<a name='L756'></a><a href='#L756'>756</a>
+<a name='L757'></a><a href='#L757'>757</a>
+<a name='L758'></a><a href='#L758'>758</a>
+<a name='L759'></a><a href='#L759'>759</a>
+<a name='L760'></a><a href='#L760'>760</a>
+<a name='L761'></a><a href='#L761'>761</a>
+<a name='L762'></a><a href='#L762'>762</a>
+<a name='L763'></a><a href='#L763'>763</a>
+<a name='L764'></a><a href='#L764'>764</a>
+<a name='L765'></a><a href='#L765'>765</a>
+<a name='L766'></a><a href='#L766'>766</a>
+<a name='L767'></a><a href='#L767'>767</a>
+<a name='L768'></a><a href='#L768'>768</a>
+<a name='L769'></a><a href='#L769'>769</a>
+<a name='L770'></a><a href='#L770'>770</a>
+<a name='L771'></a><a href='#L771'>771</a>
+<a name='L772'></a><a href='#L772'>772</a>
+<a name='L773'></a><a href='#L773'>773</a>
+<a name='L774'></a><a href='#L774'>774</a>
+<a name='L775'></a><a href='#L775'>775</a>
+<a name='L776'></a><a href='#L776'>776</a>
+<a name='L777'></a><a href='#L777'>777</a>
+<a name='L778'></a><a href='#L778'>778</a>
+<a name='L779'></a><a href='#L779'>779</a>
+<a name='L780'></a><a href='#L780'>780</a>
+<a name='L781'></a><a href='#L781'>781</a>
+<a name='L782'></a><a href='#L782'>782</a>
+<a name='L783'></a><a href='#L783'>783</a>
+<a name='L784'></a><a href='#L784'>784</a>
+<a name='L785'></a><a href='#L785'>785</a>
+<a name='L786'></a><a href='#L786'>786</a>
+<a name='L787'></a><a href='#L787'>787</a>
+<a name='L788'></a><a href='#L788'>788</a>
+<a name='L789'></a><a href='#L789'>789</a>
+<a name='L790'></a><a href='#L790'>790</a>
+<a name='L791'></a><a href='#L791'>791</a>
+<a name='L792'></a><a href='#L792'>792</a>
+<a name='L793'></a><a href='#L793'>793</a>
+<a name='L794'></a><a href='#L794'>794</a>
+<a name='L795'></a><a href='#L795'>795</a>
+<a name='L796'></a><a href='#L796'>796</a>
+<a name='L797'></a><a href='#L797'>797</a>
+<a name='L798'></a><a href='#L798'>798</a>
+<a name='L799'></a><a href='#L799'>799</a>
+<a name='L800'></a><a href='#L800'>800</a>
+<a name='L801'></a><a href='#L801'>801</a>
+<a name='L802'></a><a href='#L802'>802</a>
+<a name='L803'></a><a href='#L803'>803</a>
+<a name='L804'></a><a href='#L804'>804</a>
+<a name='L805'></a><a href='#L805'>805</a>
+<a name='L806'></a><a href='#L806'>806</a>
+<a name='L807'></a><a href='#L807'>807</a>
+<a name='L808'></a><a href='#L808'>808</a>
+<a name='L809'></a><a href='#L809'>809</a>
+<a name='L810'></a><a href='#L810'>810</a>
+<a name='L811'></a><a href='#L811'>811</a>
+<a name='L812'></a><a href='#L812'>812</a>
+<a name='L813'></a><a href='#L813'>813</a>
+<a name='L814'></a><a href='#L814'>814</a>
+<a name='L815'></a><a href='#L815'>815</a>
+<a name='L816'></a><a href='#L816'>816</a>
+<a name='L817'></a><a href='#L817'>817</a>
+<a name='L818'></a><a href='#L818'>818</a>
+<a name='L819'></a><a href='#L819'>819</a>
+<a name='L820'></a><a href='#L820'>820</a>
+<a name='L821'></a><a href='#L821'>821</a>
+<a name='L822'></a><a href='#L822'>822</a>
+<a name='L823'></a><a href='#L823'>823</a>
+<a name='L824'></a><a href='#L824'>824</a>
+<a name='L825'></a><a href='#L825'>825</a>
+<a name='L826'></a><a href='#L826'>826</a>
+<a name='L827'></a><a href='#L827'>827</a>
+<a name='L828'></a><a href='#L828'>828</a>
+<a name='L829'></a><a href='#L829'>829</a>
+<a name='L830'></a><a href='#L830'>830</a>
+<a name='L831'></a><a href='#L831'>831</a>
+<a name='L832'></a><a href='#L832'>832</a>
+<a name='L833'></a><a href='#L833'>833</a>
+<a name='L834'></a><a href='#L834'>834</a>
+<a name='L835'></a><a href='#L835'>835</a>
+<a name='L836'></a><a href='#L836'>836</a>
+<a name='L837'></a><a href='#L837'>837</a>
+<a name='L838'></a><a href='#L838'>838</a>
+<a name='L839'></a><a href='#L839'>839</a>
+<a name='L840'></a><a href='#L840'>840</a>
+<a name='L841'></a><a href='#L841'>841</a>
+<a name='L842'></a><a href='#L842'>842</a>
+<a name='L843'></a><a href='#L843'>843</a>
+<a name='L844'></a><a href='#L844'>844</a>
+<a name='L845'></a><a href='#L845'>845</a>
+<a name='L846'></a><a href='#L846'>846</a>
+<a name='L847'></a><a href='#L847'>847</a>
+<a name='L848'></a><a href='#L848'>848</a>
+<a name='L849'></a><a href='#L849'>849</a>
+<a name='L850'></a><a href='#L850'>850</a>
+<a name='L851'></a><a href='#L851'>851</a>
+<a name='L852'></a><a href='#L852'>852</a>
+<a name='L853'></a><a href='#L853'>853</a>
+<a name='L854'></a><a href='#L854'>854</a>
+<a name='L855'></a><a href='#L855'>855</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">/**
+ * EmpTrack – Attendance Controller (Epic 2 – Full Implementation)
+ * Covers: Geolocation, IP logging, Grace period, Leave integration,
+ *         Work-hours ring chart, Donut chart, CSV export, Half-day logic
+ */
+&nbsp;
+<span class="cstat-no" title="statement not covered" >Chart.defaults.color = '#94a3b8';</span>
+<span class="cstat-no" title="statement not covered" >Chart.defaults.borderColor = 'rgba(255,255,255,0.07)';</span>
+<span class="cstat-no" title="statement not covered" >Chart.defaults.font.family = 'Inter';</span>
+&nbsp;
+// ── Config (can be changed from Grace Settings modal) ──────────────────────
+let CONFIG = <span class="cstat-no" title="statement not covered" >{</span>
+  officeStartHour:   9,
+  officeStartMin:    0,
+  gracePeriodMins:   15,   // minutes after start before "Late"
+  halfDayCutoffHour: 13,   // check-out before this = half day
+  workdayHours:      9,    // target hours per day
+};
+&nbsp;
+// Load saved config
+<span class="cstat-no" title="statement not covered" >(function <span class="fstat-no" title="function not covered" >loadConfig(</span>) {</span>
+  const saved = <span class="cstat-no" title="statement not covered" >localStorage.getItem('emptrack_att_config');</span>
+<span class="cstat-no" title="statement not covered" >  if (saved) { <span class="cstat-no" title="statement not covered" >try { <span class="cstat-no" title="statement not covered" >CONFIG = { ...CONFIG, ...JSON.parse(saved) }; </span>} catch(e){} </span>}</span>
+})();
+&nbsp;
+// ── State ──────────────────────────────────────────────────────────────────
+let clockInterval;
+let punchState        = <span class="cstat-no" title="statement not covered" >'out';</span>   // 'out' | 'in' | 'out-done'
+let checkInTime       = <span class="cstat-no" title="statement not covered" >null;</span>
+let workTimerInterval;
+let elapsedSeconds    = <span class="cstat-no" title="statement not covered" >0;</span>
+let currentMonthOffset = <span class="cstat-no" title="statement not covered" >0;</span>
+let monthlyData        = <span class="cstat-no" title="statement not covered" >[];</span>
+let donutChartInstance = <span class="cstat-no" title="statement not covered" >null;</span>
+let ringChartInstance  = <span class="cstat-no" title="statement not covered" >null;</span>
+let userIpAddress      = <span class="cstat-no" title="statement not covered" >'—.—.—.—';</span>
+let userLocation       = <span class="cstat-no" title="statement not covered" >null;</span>    // { lat, lon, label }
+&nbsp;
+// ── DOMContentLoaded ───────────────────────────────────────────────────────
+<span class="cstat-no" title="statement not covered" >document.addEventListener('DOMContentLoaded', <span class="fstat-no" title="function not covered" >()</span> =&gt; {</span>
+  const user = <span class="cstat-no" title="statement not covered" >requireAuth();</span>
+<span class="cstat-no" title="statement not covered" >  if (!user) <span class="cstat-no" title="statement not covered" >return;</span></span>
+&nbsp;
+<span class="cstat-no" title="statement not covered" >  initSessionWatcher();</span>
+<span class="cstat-no" title="statement not covered" >  renderSidebar(user);</span>
+<span class="cstat-no" title="statement not covered" >  renderTopbar(user);</span>
+<span class="cstat-no" title="statement not covered" >  updateSessionDisplayLoop();</span>
+&nbsp;
+  // Date label
+  const today = <span class="cstat-no" title="statement not covered" >new Date();</span>
+  const opts  = <span class="cstat-no" title="statement not covered" >{ weekday:'long', year:'numeric', month:'long', day:'numeric' };</span>
+<span class="cstat-no" title="statement not covered" >  setTextContent('todayDateLabel', today.toLocaleDateString('en-IN', opts));</span>
+&nbsp;
+  // Boot sub-systems
+<span class="cstat-no" title="statement not covered" >  initClock();</span>
+<span class="cstat-no" title="statement not covered" >  detectIPAddress();</span>
+<span class="cstat-no" title="statement not covered" >  requestGeolocation();</span>
+<span class="cstat-no" title="statement not covered" >  updateGraceBadge();</span>
+<span class="cstat-no" title="statement not covered" >  initHoursRing(0);</span>
+<span class="cstat-no" title="statement not covered" >  initAttendance(user);</span>
+&nbsp;
+  // Admin: show grace settings button in sidebar footer (via DOM injection)
+<span class="cstat-no" title="statement not covered" >  if (user.systemRole === 'admin' || user.systemRole === 'manager') {</span>
+<span class="cstat-no" title="statement not covered" >    injectGraceBtn();</span>
+<span class="cstat-no" title="statement not covered" >    renderLeaveIntegration();</span>
+  }
+});
+&nbsp;
+// ══════════════════════════════════════════════════════════════════════════
+// LIVE CLOCK
+// ══════════════════════════════════════════════════════════════════════════
+function <span class="fstat-no" title="function not covered" >initClock(</span>) {
+<span class="cstat-no" title="statement not covered" >  updateLiveClock();</span>
+<span class="cstat-no" title="statement not covered" >  clockInterval = setInterval(<span class="fstat-no" title="function not covered" >()</span> =&gt; { <span class="cstat-no" title="statement not covered" >updateLiveClock(); <span class="cstat-no" title="statement not covered" ></span>updateGraceBadge(); </span>}, 1000);</span>
+}
+&nbsp;
+function <span class="fstat-no" title="function not covered" >updateLiveClock(</span>) {
+  const now = <span class="cstat-no" title="statement not covered" >new Date();</span>
+  const t   = <span class="cstat-no" title="statement not covered" >now.toLocaleTimeString('en-US', { hour12:false, hour:'2-digit', minute:'2-digit', second:'2-digit' });</span>
+<span class="cstat-no" title="statement not covered" >  setTextContent('liveClock', t);</span>
+}
+&nbsp;
+// ══════════════════════════════════════════════════════════════════════════
+// GRACE PERIOD BADGE
+// ══════════════════════════════════════════════════════════════════════════
+function <span class="fstat-no" title="function not covered" >updateGraceBadge(</span>) {
+  const now       = <span class="cstat-no" title="statement not covered" >new Date();</span>
+  const startMs   = <span class="cstat-no" title="statement not covered" >(CONFIG.officeStartHour * 60 + CONFIG.officeStartMin) * 60000;</span>
+  const nowMs     = <span class="cstat-no" title="statement not covered" >(now.getHours() * 60 + now.getMinutes()) * 60000;</span>
+  const graceMs   = <span class="cstat-no" title="statement not covered" >CONFIG.gracePeriodMins * 60000;</span>
+  const deadline  = <span class="cstat-no" title="statement not covered" >startMs + graceMs;</span>
+  const badge     = <span class="cstat-no" title="statement not covered" >document.getElementById('graceBadge');</span>
+<span class="cstat-no" title="statement not covered" >  if (!badge) <span class="cstat-no" title="statement not covered" >return;</span></span>
+&nbsp;
+<span class="cstat-no" title="statement not covered" >  if (punchState !== 'out') <span class="cstat-no" title="statement not covered" >return; </span></span>// Already checked in
+&nbsp;
+<span class="cstat-no" title="statement not covered" >  if (nowMs &lt; startMs) {</span>
+<span class="cstat-no" title="statement not covered" >    badge.className = 'grace-badge safe';</span>
+    const diffMin = <span class="cstat-no" title="statement not covered" >Math.ceil((startMs - nowMs) / 60000);</span>
+<span class="cstat-no" title="statement not covered" >    badge.innerHTML = `&lt;i class="fas fa-clock"&gt;&lt;/i&gt; Office starts in ${diffMin} min`;</span>
+  } else <span class="cstat-no" title="statement not covered" >if (nowMs &lt;= deadline) {</span>
+    const remaining = <span class="cstat-no" title="statement not covered" >Math.ceil((deadline - nowMs) / 60000);</span>
+<span class="cstat-no" title="statement not covered" >    badge.className = 'grace-badge';</span>
+<span class="cstat-no" title="statement not covered" >    badge.innerHTML = `&lt;i class="fas fa-hourglass-half"&gt;&lt;/i&gt; Grace period: ${remaining} min left`;</span>
+  } else {
+<span class="cstat-no" title="statement not covered" >    badge.className = 'grace-badge';</span>
+<span class="cstat-no" title="statement not covered" >    badge.style.background = 'rgba(239,68,68,0.1)';</span>
+<span class="cstat-no" title="statement not covered" >    badge.style.borderColor = 'rgba(239,68,68,0.3)';</span>
+<span class="cstat-no" title="statement not covered" >    badge.style.color = '#f87171';</span>
+    const lateMin = <span class="cstat-no" title="statement not covered" >Math.floor((nowMs - deadline) / 60000);</span>
+<span class="cstat-no" title="statement not covered" >    badge.innerHTML = `&lt;i class="fas fa-triangle-exclamation"&gt;&lt;/i&gt; ${lateMin} min late`;</span>
+  }
+}
+&nbsp;
+// ══════════════════════════════════════════════════════════════════════════
+// IP ADDRESS DETECTION
+// ══════════════════════════════════════════════════════════════════════════
+function <span class="fstat-no" title="function not covered" >detectIPAddress(</span>) {
+  // Use a public API to get real IP; fallback to simulated
+<span class="cstat-no" title="statement not covered" >  fetch('https://api.ipify.org?format=json', { signal: AbortSignal.timeout(3000) })</span>
+    .then(<span class="fstat-no" title="function not covered" >r </span>=&gt; <span class="cstat-no" title="statement not covered" >r.json())</span>
+    .then(<span class="fstat-no" title="function not covered" >da</span>ta =&gt; {
+<span class="cstat-no" title="statement not covered" >      userIpAddress = data.ip || '192.168.1.100';</span>
+<span class="cstat-no" title="statement not covered" >      setTextContent('ipDisplay', userIpAddress);</span>
+    })
+    .catch(<span class="fstat-no" title="function not covered" >()</span> =&gt; {
+      // Simulate a plausible IP
+<span class="cstat-no" title="statement not covered" >      userIpAddress = `192.168.${Math.floor(Math.random()*254)+1}.${Math.floor(Math.random()*254)+1}`;</span>
+<span class="cstat-no" title="statement not covered" >      setTextContent('ipDisplay', userIpAddress);</span>
+    });
+}
+&nbsp;
+// ══════════════════════════════════════════════════════════════════════════
+// GEOLOCATION
+// ══════════════════════════════════════════════════════════════════════════
+function <span class="fstat-no" title="function not covered" >requestGeolocation(</span>) {
+  const geoBar = <span class="cstat-no" title="statement not covered" >document.getElementById('geoBar');</span>
+  const locEl  = <span class="cstat-no" title="statement not covered" >document.getElementById('locationStatus');</span>
+&nbsp;
+<span class="cstat-no" title="statement not covered" >  if (!navigator.geolocation) {</span>
+<span class="cstat-no" title="statement not covered" >    if (locEl) <span class="cstat-no" title="statement not covered" >locEl.textContent = 'Geolocation not supported by browser';</span></span>
+<span class="cstat-no" title="statement not covered" >    return;</span>
+  }
+&nbsp;
+<span class="cstat-no" title="statement not covered" >  navigator.geolocation.getCurrentPosition(</span>
+<span class="fstat-no" title="function not covered" >    (p</span>os) =&gt; {
+      const { latitude: lat, longitude: lon } = <span class="cstat-no" title="statement not covered" >pos.coords;</span>
+<span class="cstat-no" title="statement not covered" >      userLocation = { lat: lat.toFixed(4), lon: lon.toFixed(4), label: 'Office – Verified' };</span>
+&nbsp;
+<span class="cstat-no" title="statement not covered" >      if (locEl) <span class="cstat-no" title="statement not covered" >locEl.innerHTML =</span></span>
+        `&lt;strong style="color:var(--success);"&gt;Location Verified&lt;/strong&gt; — Lat ${userLocation.lat}°, Long ${userLocation.lon}°`;
+<span class="cstat-no" title="statement not covered" >      if (geoBar) <span class="cstat-no" title="statement not covered" >geoBar.className = 'geo-bar success';</span></span>
+    },
+<span class="fstat-no" title="function not covered" >    ()</span> =&gt; {
+      // Permission denied – use mock HQ coords
+<span class="cstat-no" title="statement not covered" >      userLocation = { lat: '12.9716', lon: '77.5946', label: 'Headquarters (simulation)' };</span>
+<span class="cstat-no" title="statement not covered" >      if (locEl) <span class="cstat-no" title="statement not covered" >locEl.innerHTML =</span></span>
+        `Permission denied. Using last known: &lt;strong&gt;HQ (${userLocation.lat}°N, ${userLocation.lon}°E)&lt;/strong&gt;`;
+<span class="cstat-no" title="statement not covered" >      if (geoBar) <span class="cstat-no" title="statement not covered" >geoBar.className = 'geo-bar warn';</span></span>
+    },
+    { timeout: 8000, maximumAge: 300000 }
+  );
+}
+&nbsp;
+// ══════════════════════════════════════════════════════════════════════════
+// ATTENDANCE INIT
+// ══════════════════════════════════════════════════════════════════════════
+function <span class="fstat-no" title="function not covered" >initAttendance(</span>user) {
+  const todayStr      = <span class="cstat-no" title="statement not covered" >new Date().toDateString();</span>
+  const savedStateStr = <span class="cstat-no" title="statement not covered" >localStorage.getItem(`emptrack_punch_${user.id}_${todayStr}`);</span>
+&nbsp;
+<span class="cstat-no" title="statement not covered" >  if (savedStateStr) {</span>
+    const state = <span class="cstat-no" title="statement not covered" >JSON.parse(savedStateStr);</span>
+&nbsp;
+<span class="cstat-no" title="statement not covered" >    if (state.status === 'in') {</span>
+<span class="cstat-no" title="statement not covered" >      punchState   = 'in';</span>
+<span class="cstat-no" title="statement not covered" >      checkInTime  = new Date(state.checkInTime);</span>
+<span class="cstat-no" title="statement not covered" >      elapsedSeconds = Math.floor((Date.now() - checkInTime.getTime()) / 1000);</span>
+<span class="cstat-no" title="statement not covered" >      updatePunchUI();</span>
+<span class="cstat-no" title="statement not covered" >      startWorkTimer();</span>
+<span class="cstat-no" title="statement not covered" >      logTimeline('Check In', fmtTime(checkInTime), 'in', state.location || 'HQ', state.ip || '—');</span>
+<span class="cstat-no" title="statement not covered" >      initHoursRing(elapsedSeconds / 3600);</span>
+&nbsp;
+    } else <span class="cstat-no" title="statement not covered" >if (state.status === 'out') {</span>
+<span class="cstat-no" title="statement not covered" >      punchState   = 'out-done';</span>
+<span class="cstat-no" title="statement not covered" >      checkInTime  = new Date(state.checkInTime);</span>
+      const checkOutTime = <span class="cstat-no" title="statement not covered" >new Date(state.checkOutTime);</span>
+<span class="cstat-no" title="statement not covered" >      elapsedSeconds = state.elapsedSeconds || Math.floor((checkOutTime.getTime() - checkInTime.getTime()) / 1000);</span>
+<span class="cstat-no" title="statement not covered" >      updatePunchUI(checkOutTime);</span>
+<span class="cstat-no" title="statement not covered" >      logTimeline('Check In',  fmtTime(checkInTime),  'in',  state.location || 'HQ', state.ip || '—');</span>
+<span class="cstat-no" title="statement not covered" >      logTimeline('Check Out', fmtTime(checkOutTime), 'out', state.location || 'HQ', state.ip || '—');</span>
+<span class="cstat-no" title="statement not covered" >      initHoursRing(elapsedSeconds / 3600);</span>
+    }
+  } else {
+<span class="cstat-no" title="statement not covered" >    updatePunchUI();</span>
+  }
+&nbsp;
+<span class="cstat-no" title="statement not covered" >  generateTableData(user);</span>
+}
+&nbsp;
+// ══════════════════════════════════════════════════════════════════════════
+// PUNCH HANDLER
+// ══════════════════════════════════════════════════════════════════════════
+<span class="cstat-no" title="statement not covered" >window.handlePunch = <span class="fstat-no" title="function not covered" >as</span>ync function() {</span>
+  const user = <span class="cstat-no" title="statement not covered" >getCurrentUser();</span>
+<span class="cstat-no" title="statement not covered" >  if (!user) <span class="cstat-no" title="statement not covered" >return;</span></span>
+&nbsp;
+<span class="cstat-no" title="statement not covered" >  if (punchState === 'out-done') {</span>
+<span class="cstat-no" title="statement not covered" >    showToast('You have already completed your shift today.', 'info');</span>
+<span class="cstat-no" title="statement not covered" >    return;</span>
+  }
+&nbsp;
+  // Mobile Features: Hardware Biometric Gateway Mock
+<span class="cstat-no" title="statement not covered" >  try {</span>
+    const btn = <span class="cstat-no" title="statement not covered" >document.getElementById('punchBtn');</span>
+    const originalHtml = <span class="cstat-no" title="statement not covered" >btn.innerHTML;</span>
+<span class="cstat-no" title="statement not covered" >    btn.disabled = true;</span>
+<span class="cstat-no" title="statement not covered" >    btn.innerHTML = `&lt;i class="fas fa-fingerprint fa-beat-fade"&gt;&lt;/i&gt;&lt;span style="font-size:0.75rem;"&gt;Verifying Identity...&lt;/span&gt;`;</span>
+    
+    // Simulate FaceID/TouchID delay
+<span class="cstat-no" title="statement not covered" >    await new Promise(<span class="fstat-no" title="function not covered" >r </span>=&gt; <span class="cstat-no" title="statement not covered" >setTimeout(r, 1500))</span>;</span>
+    
+    // Random mock failure chance ~5%
+<span class="cstat-no" title="statement not covered" >    if(Math.random() &gt; 0.95) <span class="cstat-no" title="statement not covered" >throw new Error('Biometric threshold failed.');</span></span>
+    
+    // Success -&gt; proceed to DB logic
+<span class="cstat-no" title="statement not covered" >    btn.innerHTML = originalHtml;</span>
+<span class="cstat-no" title="statement not covered" >    btn.disabled = false;</span>
+  } catch (err) {
+<span class="cstat-no" title="statement not covered" >    document.getElementById('punchBtn').innerHTML = `&lt;i class="fas fa-fingerprint"&gt;&lt;/i&gt;&lt;span id="punchLabel"&gt;Retry&lt;/span&gt;`;</span>
+<span class="cstat-no" title="statement not covered" >    document.getElementById('punchBtn').disabled = false;</span>
+<span class="cstat-no" title="statement not covered" >    showToast(`Biometric mismatch: ${err.message}`, 'error');</span>
+<span class="cstat-no" title="statement not covered" >    return;</span>
+  }
+&nbsp;
+  const now = <span class="cstat-no" title="statement not covered" >new Date();</span>
+  const todayStr = <span class="cstat-no" title="statement not covered" >now.toDateString();</span>
+  const locLabel = <span class="cstat-no" title="statement not covered" >userLocation ? userLocation.label : 'Unknown';</span>
+&nbsp;
+<span class="cstat-no" title="statement not covered" >  if (punchState === 'out') {</span>
+    // ── CHECK IN ──────────────────────────────────────────────────────────
+<span class="cstat-no" title="statement not covered" >    punchState   = 'in';</span>
+<span class="cstat-no" title="statement not covered" >    checkInTime  = now;</span>
+<span class="cstat-no" title="statement not covered" >    elapsedSeconds = 0;</span>
+&nbsp;
+<span class="cstat-no" title="statement not covered" >    localStorage.setItem(`emptrack_punch_${user.id}_${todayStr}`, JSON.stringify({</span>
+      status: 'in',
+      checkInTime: checkInTime.getTime(),
+      location: locLabel,
+      ip: userIpAddress
+    }));
+&nbsp;
+<span class="cstat-no" title="statement not covered" >    logTimeline('Check In', fmtTime(checkInTime), 'in', locLabel, userIpAddress);</span>
+<span class="cstat-no" title="statement not covered" >    startWorkTimer();</span>
+<span class="cstat-no" title="statement not covered" >    initHoursRing(0);</span>
+&nbsp;
+    // Calculate late-by
+    const lateMin = <span class="cstat-no" title="statement not covered" >calcLateMinutes(now);</span>
+<span class="cstat-no" title="statement not covered" >    setTextContent('lateByDisplay', lateMin &gt; 0 ? `${lateMin} min` : 'On time');</span>
+&nbsp;
+    // Timestamp IP
+<span class="cstat-no" title="statement not covered" >    setTextContent('ipTimestamp', `(checked in ${fmtTime(now)})`);</span>
+<span class="cstat-no" title="statement not covered" >    showToast(`Checked in at ${fmtTime(now)}${lateMin &gt; 0 ? ` — ${lateMin} min late` : ''}`, lateMin &gt; 0 ? 'warning' : 'success');</span>
+&nbsp;
+  } else <span class="cstat-no" title="statement not covered" >if (punchState === 'in') {</span>
+    // ── CHECK OUT ─────────────────────────────────────────────────────────
+<span class="cstat-no" title="statement not covered" >    punchState = 'out-done';</span>
+<span class="cstat-no" title="statement not covered" >    clearInterval(workTimerInterval);</span>
+&nbsp;
+    const totalHours = <span class="cstat-no" title="statement not covered" >elapsedSeconds / 3600;</span>
+&nbsp;
+<span class="cstat-no" title="statement not covered" >    localStorage.setItem(`emptrack_punch_${user.id}_${todayStr}`, JSON.stringify({</span>
+      status: 'out',
+      checkInTime: checkInTime.getTime(),
+      checkOutTime: now.getTime(),
+      elapsedSeconds,
+      location: locLabel,
+      ip: userIpAddress
+    }));
+&nbsp;
+<span class="cstat-no" title="statement not covered" >    logTimeline('Check Out', fmtTime(now), 'out', locLabel, userIpAddress);</span>
+<span class="cstat-no" title="statement not covered" >    initHoursRing(totalHours);</span>
+<span class="cstat-no" title="statement not covered" >    showToast(`Checked out at ${fmtTime(now)} — Total: ${formatHM(elapsedSeconds)}`, 'success');</span>
+  }
+&nbsp;
+<span class="cstat-no" title="statement not covered" >  updatePunchUI(now);</span>
+<span class="cstat-no" title="statement not covered" >  generateTableData(user);</span>
+  
+  // Explicit hook bridging Background Syncs via PWA (Epic 7)
+<span class="cstat-no" title="statement not covered" >  if(!navigator.onLine &amp;&amp; 'serviceWorker' in navigator) {</span>
+<span class="cstat-no" title="statement not covered" >     navigator.serviceWorker.ready.then(<span class="fstat-no" title="function not covered" >re</span>g =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >       try { <span class="cstat-no" title="statement not covered" >reg.sync.register('sync-attendance'); </span>} catch(e){}</span>
+     });
+  }
+};
+&nbsp;
+// ══════════════════════════════════════════════════════════════════════════
+// PUNCH UI
+// ══════════════════════════════════════════════════════════════════════════
+function <span class="fstat-no" title="function not covered" >updatePunchUI(</span>checkOutTime = <span class="branch-0 cbranch-no" title="branch not covered" >null)</span> {
+  const btn           = <span class="cstat-no" title="statement not covered" >document.getElementById('punchBtn');</span>
+  const icon          = <span class="cstat-no" title="statement not covered" >document.getElementById('punchIcon');</span>
+  const label         = <span class="cstat-no" title="statement not covered" >document.getElementById('punchLabel');</span>
+  const checkInDisp   = <span class="cstat-no" title="statement not covered" >document.getElementById('checkInDisplay');</span>
+  const checkOutDisp  = <span class="cstat-no" title="statement not covered" >document.getElementById('checkOutDisplay');</span>
+  const workDayStatus = <span class="cstat-no" title="statement not covered" >document.getElementById('workDayStatus');</span>
+  const badge         = <span class="cstat-no" title="statement not covered" >document.getElementById('workProgressBadge');</span>
+&nbsp;
+<span class="cstat-no" title="statement not covered" >  if (punchState === 'in') {</span>
+<span class="cstat-no" title="statement not covered" >    btn.classList.add('checked-in');</span>
+<span class="cstat-no" title="statement not covered" >    icon.className = 'fas fa-sign-out-alt';</span>
+<span class="cstat-no" title="statement not covered" >    label.textContent = 'Check Out';</span>
+<span class="cstat-no" title="statement not covered" >    checkInDisp.textContent = fmtTime(checkInTime);</span>
+<span class="cstat-no" title="statement not covered" >    checkOutDisp.textContent = '——';</span>
+<span class="cstat-no" title="statement not covered" >    workDayStatus.textContent = 'You are currently punched in.';</span>
+<span class="cstat-no" title="statement not covered" >    if (badge) <span class="cstat-no" title="statement not covered" >badge.textContent = 'Active';</span></span>
+&nbsp;
+  } else <span class="cstat-no" title="statement not covered" >if (punchState === 'out-done') {</span>
+<span class="cstat-no" title="statement not covered" >    btn.classList.remove('checked-in');</span>
+<span class="cstat-no" title="statement not covered" >    btn.style.background = 'var(--bg-input)';</span>
+<span class="cstat-no" title="statement not covered" >    btn.style.color = 'var(--text-muted)';</span>
+<span class="cstat-no" title="statement not covered" >    btn.style.borderColor = 'var(--border)';</span>
+<span class="cstat-no" title="statement not covered" >    btn.style.boxShadow = 'none';</span>
+<span class="cstat-no" title="statement not covered" >    btn.disabled = true;</span>
+<span class="cstat-no" title="statement not covered" >    icon.className = 'fas fa-check-circle';</span>
+<span class="cstat-no" title="statement not covered" >    label.textContent = 'Shift End';</span>
+&nbsp;
+<span class="cstat-no" title="statement not covered" >    checkInDisp.textContent  = fmtTime(checkInTime);</span>
+<span class="cstat-no" title="statement not covered" >    checkOutDisp.textContent = checkOutTime ? fmtTime(checkOutTime) : '——';</span>
+&nbsp;
+    const h = <span class="cstat-no" title="statement not covered" >Math.floor(elapsedSeconds / 3600);</span>
+    const m = <span class="cstat-no" title="statement not covered" >Math.floor((elapsedSeconds % 3600) / 60);</span>
+<span class="cstat-no" title="statement not covered" >    setTextContent('hoursWorked', `${h}h ${m}m`);</span>
+<span class="cstat-no" title="statement not covered" >    workDayStatus.textContent = 'Your shift for today is complete.';</span>
+<span class="cstat-no" title="statement not covered" >    if (badge) { <span class="cstat-no" title="statement not covered" >badge.textContent = 'Complete'; <span class="cstat-no" title="statement not covered" ></span>badge.className = 'status-badge approved'; </span>}</span>
+&nbsp;
+    // Overtime
+    const worked   = <span class="cstat-no" title="statement not covered" >elapsedSeconds / 3600;</span>
+    const overtime = <span class="cstat-no" title="statement not covered" >Math.max(0, worked - CONFIG.workdayHours);</span>
+<span class="cstat-no" title="statement not covered" >    setTextContent('overtimeDisplay', overtime &gt; 0 ? `${formatHM(overtime * 3600)}` : '—');</span>
+&nbsp;
+  } else {
+<span class="cstat-no" title="statement not covered" >    btn.classList.remove('checked-in');</span>
+<span class="cstat-no" title="statement not covered" >    icon.className = 'fas fa-fingerprint';</span>
+<span class="cstat-no" title="statement not covered" >    label.textContent = 'Check In';</span>
+<span class="cstat-no" title="statement not covered" >    checkInDisp.textContent  = '——';</span>
+<span class="cstat-no" title="statement not covered" >    checkOutDisp.textContent = '——';</span>
+<span class="cstat-no" title="statement not covered" >    setTextContent('hoursWorked', '0h 0m');</span>
+<span class="cstat-no" title="statement not covered" >    workDayStatus.textContent = 'You have not checked in today.';</span>
+<span class="cstat-no" title="statement not covered" >    if (badge) { <span class="cstat-no" title="statement not covered" >badge.textContent = 'Idle'; <span class="cstat-no" title="statement not covered" ></span>badge.className = 'status-badge pending'; </span>}</span>
+  }
+}
+&nbsp;
+// ══════════════════════════════════════════════════════════════════════════
+// WORK TIMER
+// ══════════════════════════════════════════════════════════════════════════
+function <span class="fstat-no" title="function not covered" >startWorkTimer(</span>) {
+<span class="cstat-no" title="statement not covered" >  clearInterval(workTimerInterval);</span>
+<span class="cstat-no" title="statement not covered" >  updateWorkDisplay();</span>
+<span class="cstat-no" title="statement not covered" >  workTimerInterval = setInterval(<span class="fstat-no" title="function not covered" >()</span> =&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    elapsedSeconds++;</span>
+<span class="cstat-no" title="statement not covered" >    updateWorkDisplay();</span>
+    // Update ring every 30 sec
+<span class="cstat-no" title="statement not covered" >    if (elapsedSeconds % 30 === 0) <span class="cstat-no" title="statement not covered" >initHoursRing(elapsedSeconds / 3600);</span></span>
+  }, 1000);
+}
+&nbsp;
+function <span class="fstat-no" title="function not covered" >updateWorkDisplay(</span>) {
+  const h = <span class="cstat-no" title="statement not covered" >Math.floor(elapsedSeconds / 3600);</span>
+  const m = <span class="cstat-no" title="statement not covered" >Math.floor((elapsedSeconds % 3600) / 60);</span>
+<span class="cstat-no" title="statement not covered" >  setTextContent('hoursWorked', `${h}h ${m}m`);</span>
+<span class="cstat-no" title="statement not covered" >  setTextContent('hoursRingVal', `${h}h ${m}m`);</span>
+}
+&nbsp;
+// ══════════════════════════════════════════════════════════════════════════
+// HOURS RING CHART
+// ══════════════════════════════════════════════════════════════════════════
+function <span class="fstat-no" title="function not covered" >initHoursRing(</span>hoursWorked) {
+  const goal = <span class="cstat-no" title="statement not covered" >CONFIG.workdayHours;</span>
+  const pct  = <span class="cstat-no" title="statement not covered" >Math.min(hoursWorked / goal, 1);</span>
+  const ctx  = <span class="cstat-no" title="statement not covered" >document.getElementById('hoursRingCanvas');</span>
+<span class="cstat-no" title="statement not covered" >  if (!ctx) <span class="cstat-no" title="statement not covered" >return;</span></span>
+&nbsp;
+<span class="cstat-no" title="statement not covered" >  if (ringChartInstance) { <span class="cstat-no" title="statement not covered" >ringChartInstance.destroy(); <span class="cstat-no" title="statement not covered" ></span>ringChartInstance = null; </span>}</span>
+&nbsp;
+  const color = <span class="cstat-no" title="statement not covered" >hoursWorked &gt;= goal ? '#34d399' : hoursWorked &gt;= goal * 0.5 ? '#818cf8' : '#fbbf24';</span>
+&nbsp;
+<span class="cstat-no" title="statement not covered" >  ringChartInstance = new Chart(ctx, {</span>
+    type: 'doughnut',
+    data: {
+      datasets: [{
+        data: [pct, 1 - pct],
+        backgroundColor: [color, 'rgba(255,255,255,0.06)'],
+        borderWidth: 0,
+        hoverOffset: 0
+      }]
+    },
+    options: {
+      cutout: '75%',
+      plugins: { legend: { display: false }, tooltip: { enabled: false } },
+      animation: { animateRotate: true, duration: 600 },
+      events: []
+    }
+  });
+&nbsp;
+  const h = <span class="cstat-no" title="statement not covered" >Math.floor(hoursWorked);</span>
+  const m = <span class="cstat-no" title="statement not covered" >Math.floor((hoursWorked % 1) * 60);</span>
+<span class="cstat-no" title="statement not covered" >  setTextContent('hoursRingVal', hoursWorked &gt; 0 ? `${h}h ${m}m` : '0h');</span>
+}
+&nbsp;
+// ══════════════════════════════════════════════════════════════════════════
+// TIMELINE LOGGER
+// ══════════════════════════════════════════════════════════════════════════
+function <span class="fstat-no" title="function not covered" >logTimeline(</span>title, time, type, location, ip) {
+  const container = <span class="cstat-no" title="statement not covered" >document.getElementById('todayTimeline');</span>
+  // Clear placeholder
+  const placeholder = <span class="cstat-no" title="statement not covered" >container.querySelector('[data-placeholder]');</span>
+<span class="cstat-no" title="statement not covered" >  if (placeholder) <span class="cstat-no" title="statement not covered" >placeholder.remove();</span></span>
+<span class="cstat-no" title="statement not covered" >  if (!container.querySelector('.timeline-item') &amp;&amp; container.textContent.includes('No activity')) {</span>
+<span class="cstat-no" title="statement not covered" >    container.innerHTML = '';</span>
+  }
+&nbsp;
+  const icon      = <span class="cstat-no" title="statement not covered" >type === 'in' ? 'fa-arrow-right-to-bracket' : 'fa-arrow-right-from-bracket';</span>
+  const colorClass = <span class="cstat-no" title="statement not covered" >type === 'in' ? 'in' : 'out';</span>
+&nbsp;
+<span class="cstat-no" title="statement not covered" >  container.insertAdjacentHTML('beforeend', `</span>
+    &lt;div class="timeline-item mt-2"&gt;
+      &lt;div class="timeline-dot ${colorClass}"&gt;&lt;i class="fas ${icon}"&gt;&lt;/i&gt;&lt;/div&gt;
+      &lt;div class="timeline-content"&gt;
+        &lt;div class="timeline-title"&gt;${title}&lt;/div&gt;
+        &lt;div class="timeline-time"&gt;${time}&lt;/div&gt;
+        ${location ? `&lt;div class="timeline-sub"&gt;&lt;i class="fas fa-map-marker-alt" style="margin-right:4px;color:var(--primary-light);"&gt;&lt;/i&gt;${location}&lt;/div&gt;` : ''}
+        ${ip &amp;&amp; ip !== '—' ? `&lt;div class="timeline-sub"&gt;&lt;i class="fas fa-network-wired" style="margin-right:4px;"&gt;&lt;/i&gt;&lt;code style="font-size:0.7rem;"&gt;${ip}&lt;/code&gt;&lt;/div&gt;` : ''}
+      &lt;/div&gt;
+    &lt;/div&gt;`);
+}
+&nbsp;
+// ══════════════════════════════════════════════════════════════════════════
+// MONTHLY TABLE DATA
+// ══════════════════════════════════════════════════════════════════════════
+function <span class="fstat-no" title="function not covered" >generateTableData(</span>user) {
+  const today      = <span class="cstat-no" title="statement not covered" >new Date();</span>
+  const targetDate = <span class="cstat-no" title="statement not covered" >new Date(today.getFullYear(), today.getMonth() + currentMonthOffset, 1);</span>
+  const monthName  = <span class="cstat-no" title="statement not covered" >targetDate.toLocaleDateString('en-IN', { month:'long', year:'numeric' });</span>
+&nbsp;
+<span class="cstat-no" title="statement not covered" >  setTextContent('monthNavLabel', monthName);</span>
+<span class="cstat-no" title="statement not covered" >  setTextContent('monthTableSubtitle', `Showing attendance for ${monthName}`);</span>
+&nbsp;
+  const daysInMonth = <span class="cstat-no" title="statement not covered" >new Date(targetDate.getFullYear(), targetDate.getMonth() + 1, 0).getDate();</span>
+<span class="cstat-no" title="statement not covered" >  monthlyData = [];</span>
+&nbsp;
+  let sumPresent=<span class="cstat-no" title="statement not covered" >0,</span> sumAbsent=<span class="cstat-no" title="statement not covered" >0,</span> sumHalf=<span class="cstat-no" title="statement not covered" >0,</span> sumLeave=<span class="cstat-no" title="statement not covered" >0,</span> totalHours=<span class="cstat-no" title="statement not covered" >0;</span>
+&nbsp;
+  // Load any approved leaves from localStorage
+  const leavesRaw = <span class="cstat-no" title="statement not covered" >localStorage.getItem('emptrack_leaves') || '[]';</span>
+  let approvedLeaves = <span class="cstat-no" title="statement not covered" >[];</span>
+<span class="cstat-no" title="statement not covered" >  try { <span class="cstat-no" title="statement not covered" >approvedLeaves = JSON.parse(leavesRaw).filter(<span class="fstat-no" title="function not covered" >l </span>=&gt; <span class="cstat-no" title="statement not covered" >l.status === 'Approved' &amp;&amp; l.userId === user.id)</span>; </span>}</span>
+  catch(e) {}
+&nbsp;
+  // Load manual entries
+  const getManual = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >(d</span>ateStr) =&gt; {</span>
+    const key = <span class="cstat-no" title="statement not covered" >`emptrack_manual_${user.id}_${dateStr}`;</span>
+    const raw = <span class="cstat-no" title="statement not covered" >localStorage.getItem(key);</span>
+<span class="cstat-no" title="statement not covered" >    return raw ? JSON.parse(raw) : null;</span>
+  };
+&nbsp;
+<span class="cstat-no" title="statement not covered" >  for (let i = <span class="cstat-no" title="statement not covered" >1;</span> i &lt;= daysInMonth; i++) {</span>
+    const loopDate  = <span class="cstat-no" title="statement not covered" >new Date(targetDate.getFullYear(), targetDate.getMonth(), i);</span>
+<span class="cstat-no" title="statement not covered" >    if (loopDate &gt; today) <span class="cstat-no" title="statement not covered" >break;</span></span>
+&nbsp;
+    const isWeekend = <span class="cstat-no" title="statement not covered" >loopDate.getDay() === 0 || loopDate.getDay() === 6;</span>
+    const dateKey   = <span class="cstat-no" title="statement not covered" >loopDate.toISOString().split('T')[0];</span>
+    const seed      = <span class="cstat-no" title="statement not covered" >loopDate.getDate() + loopDate.getMonth() * 10;</span>
+&nbsp;
+    // ── Check manual override first ─────────────────────────────────────
+    const manual = <span class="cstat-no" title="statement not covered" >getManual(dateKey);</span>
+<span class="cstat-no" title="statement not covered" >    if (manual) {</span>
+      const hours = <span class="cstat-no" title="statement not covered" >calcHoursFromStrings(manual.checkIn, manual.checkOut);</span>
+<span class="cstat-no" title="statement not covered" >      if (manual.status === 'Present' || manual.status === 'Late') <span class="cstat-no" title="statement not covered" >sumPresent++;</span></span>
+      else <span class="cstat-no" title="statement not covered" >if (manual.status === 'Absent') <span class="cstat-no" title="statement not covered" >sumAbsent++;</span></span>
+      else <span class="cstat-no" title="statement not covered" >if (manual.status === 'Half Day') <span class="cstat-no" title="statement not covered" >sumHalf++;</span></span>
+      else <span class="cstat-no" title="statement not covered" >if (manual.status === 'Leave') <span class="cstat-no" title="statement not covered" >sumLeave++;</span></span>
+<span class="cstat-no" title="statement not covered" >      totalHours += hours;</span>
+<span class="cstat-no" title="statement not covered" >      monthlyData.push({</span>
+        dateStr: loopDate.toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' }),
+        dayStr:  loopDate.toLocaleDateString('en-IN', { weekday:'short' }),
+        checkIn: manual.checkIn || '—', checkOut: manual.checkOut || '—',
+        hours: hours &gt; 0 ? hours.toFixed(1) + 'h' : '—',
+        lateBy: '—', status: manual.status, isWeekend: false, isManual: true
+      });
+<span class="cstat-no" title="statement not covered" >      continue;</span>
+    }
+&nbsp;
+    // ── Check if date falls inside an approved leave period ──────────────
+    const isOnLeave = <span class="cstat-no" title="statement not covered" >approvedLeaves.some(<span class="fstat-no" title="function not covered" >lv</span> =&gt; {</span>
+      const from = <span class="cstat-no" title="statement not covered" >new Date(lv.startDate);</span> const to = <span class="cstat-no" title="statement not covered" >new Date(lv.endDate);</span>
+<span class="cstat-no" title="statement not covered" >      return loopDate &gt;= from &amp;&amp; loopDate &lt;= to;</span>
+    });
+&nbsp;
+    let status = <span class="cstat-no" title="statement not covered" >'Present',</span> checkIn = <span class="cstat-no" title="statement not covered" >'09:00 AM',</span> checkOut = <span class="cstat-no" title="statement not covered" >'06:08 PM',</span> hours = <span class="cstat-no" title="statement not covered" >9,</span> lateBy = <span class="cstat-no" title="statement not covered" >'—';</span>
+&nbsp;
+<span class="cstat-no" title="statement not covered" >    if (isWeekend) {</span>
+<span class="cstat-no" title="statement not covered" >      status = 'Weekend'; <span class="cstat-no" title="statement not covered" ></span>checkIn = '—'; <span class="cstat-no" title="statement not covered" ></span>checkOut = '—'; <span class="cstat-no" title="statement not covered" ></span>hours = 0;</span>
+    } else <span class="cstat-no" title="statement not covered" >if (isOnLeave) {</span>
+<span class="cstat-no" title="statement not covered" >      status = 'Leave'; <span class="cstat-no" title="statement not covered" ></span>checkIn = '—'; <span class="cstat-no" title="statement not covered" ></span>checkOut = '—'; <span class="cstat-no" title="statement not covered" ></span>hours = 0; <span class="cstat-no" title="statement not covered" ></span>sumLeave++;</span>
+    } else {
+      // Seeded mock data ─ consistent per loopDate
+      const r = <span class="cstat-no" title="statement not covered" >seed % 100;</span>
+<span class="cstat-no" title="statement not covered" >      if (r &lt; 6)  { <span class="cstat-no" title="statement not covered" >status='Absent'; <span class="cstat-no" title="statement not covered" ></span>checkIn='—'; <span class="cstat-no" title="statement not covered" ></span>checkOut='—'; <span class="cstat-no" title="statement not covered" ></span>hours=0; <span class="cstat-no" title="statement not covered" ></span>sumAbsent++; </span>}</span>
+      else <span class="cstat-no" title="statement not covered" >if (r &lt; 11) {</span>
+        // Late
+        const lateMin   = <span class="cstat-no" title="statement not covered" >20 + (seed % 40);</span>
+        const h = <span class="cstat-no" title="statement not covered" >CONFIG.officeStartHour,</span> g = <span class="cstat-no" title="statement not covered" >CONFIG.gracePeriodMins;</span>
+        const inMin = <span class="cstat-no" title="statement not covered" >(h * 60) + g + lateMin;</span>
+<span class="cstat-no" title="statement not covered" >        checkIn  = `${toHHMM(inMin)}`;</span>
+<span class="cstat-no" title="statement not covered" >        checkOut = `18:${String(seed % 30).padStart(2,'0')} PM`;</span>
+<span class="cstat-no" title="statement not covered" >        hours    = 9 - lateMin / 60;</span>
+<span class="cstat-no" title="statement not covered" >        lateBy   = `${lateMin} min`;</span>
+<span class="cstat-no" title="statement not covered" >        status   = 'Late'; <span class="cstat-no" title="statement not covered" ></span>sumPresent++;</span>
+      } else <span class="cstat-no" title="statement not covered" >if (r &lt; 16) {</span>
+<span class="cstat-no" title="statement not covered" >        status = 'Half Day'; <span class="cstat-no" title="statement not covered" ></span>checkIn = '09:10 AM'; <span class="cstat-no" title="statement not covered" ></span>checkOut = '01:30 PM'; <span class="cstat-no" title="statement not covered" ></span>hours = 4.5; <span class="cstat-no" title="statement not covered" ></span>sumHalf++;</span>
+      } else {
+<span class="cstat-no" title="statement not covered" >        checkIn  = `09:0${seed % 9} AM`;</span>
+<span class="cstat-no" title="statement not covered" >        checkOut = `06:${String(10 + (seed % 15)).padStart(2,'0')} PM`;</span>
+<span class="cstat-no" title="statement not covered" >        hours    = 9 + (seed % 15) / 60;</span>
+<span class="cstat-no" title="statement not covered" >        sumPresent++;</span>
+      }
+    }
+&nbsp;
+<span class="cstat-no" title="statement not covered" >    totalHours += hours;</span>
+&nbsp;
+<span class="cstat-no" title="statement not covered" >    monthlyData.push({</span>
+      dateStr: loopDate.toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' }),
+      dayStr:  loopDate.toLocaleDateString('en-IN', { weekday:'short' }),
+      checkIn, checkOut,
+      hours: hours &gt; 0 ? parseFloat(hours).toFixed(1) + 'h' : '—',
+      lateBy, status, isWeekend
+    });
+  }
+&nbsp;
+  // ── Override today's row with actual punch data ───────────────────────
+<span class="cstat-no" title="statement not covered" >  if (currentMonthOffset === 0) {</span>
+    const todayDisplay = <span class="cstat-no" title="statement not covered" >today.toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' });</span>
+    const todayIdx = <span class="cstat-no" title="statement not covered" >monthlyData.findIndex(<span class="fstat-no" title="function not covered" >d </span>=&gt; <span class="cstat-no" title="statement not covered" >d.dateStr === todayDisplay)</span>;</span>
+<span class="cstat-no" title="statement not covered" >    if (todayIdx !== -1) {</span>
+<span class="cstat-no" title="statement not covered" >      if (punchState === 'in') {</span>
+<span class="cstat-no" title="statement not covered" >        monthlyData[todayIdx] = { ...monthlyData[todayIdx], checkIn: fmtTime(checkInTime), checkOut:'—', hours:'—', status:'Present', lateBy: calcLateMinutes(checkInTime) &gt; 0 ? `${calcLateMinutes(checkInTime)} min` : '—' };</span>
+      } else <span class="cstat-no" title="statement not covered" >if (punchState === 'out-done') {</span>
+<span class="cstat-no" title="statement not covered" >        monthlyData[todayIdx] = { ...monthlyData[todayIdx], checkIn: fmtTime(checkInTime), hours: formatHM(elapsedSeconds), status: elapsedSeconds/3600 &lt; CONFIG.halfDayCutoffHour - CONFIG.officeStartHour ? 'Half Day' : 'Present', lateBy: calcLateMinutes(checkInTime) &gt; 0 ? `${calcLateMinutes(checkInTime)} min` : '—' };</span>
+      } else {
+<span class="cstat-no" title="statement not covered" >        monthlyData[todayIdx] = { ...monthlyData[todayIdx], checkIn:'—', checkOut:'—', hours:'—', status:'Absent', lateBy:'—' };</span>
+      }
+    }
+  }
+&nbsp;
+<span class="cstat-no" title="statement not covered" >  monthlyData.reverse();</span>
+&nbsp;
+  // ── Update summary chips ─────────────────────────────────────────────
+<span class="cstat-no" title="statement not covered" >  setTextContent('sumPresent', sumPresent);</span>
+<span class="cstat-no" title="statement not covered" >  setTextContent('sumAbsent',  sumAbsent);</span>
+<span class="cstat-no" title="statement not covered" >  setTextContent('sumHalfDay', sumHalf);</span>
+<span class="cstat-no" title="statement not covered" >  setTextContent('sumLeave',   sumLeave);</span>
+<span class="cstat-no" title="statement not covered" >  setTextContent('sumHours',   Math.round(totalHours) + 'h');</span>
+&nbsp;
+  // ── Render donut chart ───────────────────────────────────────────────
+<span class="cstat-no" title="statement not covered" >  renderMonthDonut(sumPresent, sumAbsent, sumHalf, sumLeave);</span>
+&nbsp;
+<span class="cstat-no" title="statement not covered" >  applyFilters();</span>
+}
+&nbsp;
+// ── Donut chart ────────────────────────────────────────────────────────────
+function <span class="fstat-no" title="function not covered" >renderMonthDonut(</span>present, absent, half, leave) {
+  const ctx = <span class="cstat-no" title="statement not covered" >document.getElementById('monthDonutChart');</span>
+<span class="cstat-no" title="statement not covered" >  if (!ctx) <span class="cstat-no" title="statement not covered" >return;</span></span>
+<span class="cstat-no" title="statement not covered" >  if (donutChartInstance) { <span class="cstat-no" title="statement not covered" >donutChartInstance.destroy(); <span class="cstat-no" title="statement not covered" ></span>donutChartInstance = null; </span>}</span>
+&nbsp;
+<span class="cstat-no" title="statement not covered" >  donutChartInstance = new Chart(ctx, {</span>
+    type: 'doughnut',
+    data: {
+      labels: ['Present','Absent','Half Day','Leave'],
+      datasets: [{
+        data: [present, absent, half, leave],
+        backgroundColor: ['#34d399','#f87171','#fbbf24','#818cf8'],
+        borderWidth: 0, hoverOffset: 6
+      }]
+    },
+    options: {
+      cutout: '70%',
+      plugins: { legend: { display: false }, tooltip: { enabled: true } },
+      animation: { animateRotate: true }
+    }
+  });
+&nbsp;
+  // Legend
+  const legendEl = <span class="cstat-no" title="statement not covered" >document.getElementById('donutLegend');</span>
+<span class="cstat-no" title="statement not covered" >  if (legendEl) {</span>
+    const items = <span class="cstat-no" title="statement not covered" >[</span>
+      { label:'Present',  val:present, color:'#34d399' },
+      { label:'Absent',   val:absent,  color:'#f87171' },
+      { label:'Half Day', val:half,    color:'#fbbf24' },
+      { label:'On Leave', val:leave,   color:'#818cf8' },
+    ];
+<span class="cstat-no" title="statement not covered" >    legendEl.innerHTML = items.map(<span class="fstat-no" title="function not covered" >it</span> =&gt; <span class="cstat-no" title="statement not covered" >`</span></span>
+      &lt;div style="display:flex;align-items:center;gap:8px;"&gt;
+        &lt;span style="width:10px;height:10px;border-radius:50%;background:${it.color};flex-shrink:0;"&gt;&lt;/span&gt;
+        &lt;span style="font-size:0.8rem;color:var(--text-secondary);flex:1;"&gt;${it.label}&lt;/span&gt;
+        &lt;span style="font-size:0.82rem;font-weight:700;"&gt;${it.val}&lt;/span&gt;
+      &lt;/div&gt;`).join('');
+  }
+}
+&nbsp;
+// ── Table Filter &amp; Render ──────────────────────────────────────────────────
+<span class="cstat-no" title="statement not covered" >window.changeMonth = <span class="fstat-no" title="function not covered" >fu</span>nction(delta) {</span>
+<span class="cstat-no" title="statement not covered" >  if (currentMonthOffset + delta &gt; 0) <span class="cstat-no" title="statement not covered" >return;</span></span>
+<span class="cstat-no" title="statement not covered" >  currentMonthOffset += delta;</span>
+  const user = <span class="cstat-no" title="statement not covered" >getCurrentUser();</span>
+<span class="cstat-no" title="statement not covered" >  if (user) <span class="cstat-no" title="statement not covered" >generateTableData(user);</span></span>
+};
+&nbsp;
+<span class="cstat-no" title="statement not covered" >window.applyFilters = <span class="fstat-no" title="function not covered" >fu</span>nction() {</span>
+  const statusFilter = <span class="cstat-no" title="statement not covered" >document.getElementById('statusFilter')?.value || '';</span>
+  const searchVal    = <span class="cstat-no" title="statement not covered" >(document.getElementById('dateSearchInput')?.value || '').toLowerCase();</span>
+<span class="cstat-no" title="statement not covered" >  renderTable(statusFilter, searchVal);</span>
+};
+&nbsp;
+function <span class="fstat-no" title="function not covered" >renderTable(</span>statusFilter = <span class="branch-0 cbranch-no" title="branch not covered" >'',</span> search = <span class="branch-0 cbranch-no" title="branch not covered" >'')</span> {
+  const tbody = <span class="cstat-no" title="statement not covered" >document.getElementById('attendanceTableBody');</span>
+<span class="cstat-no" title="statement not covered" >  if (!tbody) <span class="cstat-no" title="statement not covered" >return;</span></span>
+&nbsp;
+  let rows = <span class="cstat-no" title="statement not covered" >monthlyData;</span>
+<span class="cstat-no" title="statement not covered" >  if (statusFilter) <span class="cstat-no" title="statement not covered" >rows = rows.filter(<span class="fstat-no" title="function not covered" >d </span>=&gt; <span class="cstat-no" title="statement not covered" >!d.isWeekend &amp;&amp; d.status === statusFilter)</span>;</span></span>
+<span class="cstat-no" title="statement not covered" >  if (search)       <span class="cstat-no" title="statement not covered" >rows = rows.filter(<span class="fstat-no" title="function not covered" >d </span>=&gt; <span class="cstat-no" title="statement not covered" >d.dateStr.toLowerCase().includes(search) || d.dayStr.toLowerCase().includes(search))</span>;</span></span>
+&nbsp;
+<span class="cstat-no" title="statement not covered" >  if (rows.length === 0) {</span>
+<span class="cstat-no" title="statement not covered" >    tbody.innerHTML = `&lt;tr&gt;&lt;td colspan="8" style="text-align:center;color:var(--text-muted);padding:24px;"&gt;No records found.&lt;/td&gt;&lt;/tr&gt;`;</span>
+<span class="cstat-no" title="statement not covered" >    return;</span>
+  }
+&nbsp;
+<span class="cstat-no" title="statement not covered" >  tbody.innerHTML = rows.map(<span class="fstat-no" title="function not covered" >d </span>=&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    if (d.isWeekend) {</span>
+<span class="cstat-no" title="statement not covered" >      return `&lt;tr&gt;</span>
+        &lt;td style="font-weight:500;"&gt;${d.dateStr}&lt;/td&gt;
+        &lt;td&gt;${d.dayStr}&lt;/td&gt;
+        &lt;td colspan="6" style="color:var(--text-muted);font-style:italic;"&gt;Weekend – Office Closed&lt;/td&gt;
+      &lt;/tr&gt;`;
+    }
+&nbsp;
+    const stMap = <span class="cstat-no" title="statement not covered" >{ Present:'active', Late:'pending', Absent:'inactive', 'Half Day':'pending', Leave:'approved' };</span>
+    const stCls = <span class="cstat-no" title="statement not covered" >stMap[d.status] || 'pending';</span>
+&nbsp;
+    const locationHtml = <span class="cstat-no" title="statement not covered" >d.status !== 'Absent' &amp;&amp; d.status !== 'Leave' &amp;&amp; d.checkIn !== '—'</span>
+      ? `&lt;span class="location-tag verified"&gt;&lt;i class="fas fa-map-marker-alt"&gt;&lt;/i&gt; HQ Office&lt;/span&gt;`
+      : '&lt;span style="color:var(--text-muted);"&gt;—&lt;/span&gt;';
+&nbsp;
+    const manualBadge = <span class="cstat-no" title="statement not covered" >d.isManual ? `&lt;span class="leave-auto-badge" style="margin-left:4px;"&gt;&lt;i class="fas fa-pen"&gt;&lt;/i&gt; Admin&lt;/span&gt;` : '';</span>
+&nbsp;
+<span class="cstat-no" title="statement not covered" >    return `&lt;tr&gt;</span>
+      &lt;td style="font-weight:500;"&gt;${d.dateStr}&lt;/td&gt;
+      &lt;td style="color:var(--text-muted);"&gt;${d.dayStr}&lt;/td&gt;
+      &lt;td style="color:var(--success);font-weight:500;"&gt;${d.checkIn}&lt;/td&gt;
+      &lt;td style="color:var(--text-secondary);"&gt;${d.checkOut}&lt;/td&gt;
+      &lt;td&gt;${d.hours}&lt;/td&gt;
+      &lt;td style="color:${d.lateBy !== '—' ? '#fbbf24' : 'var(--text-muted)'};"&gt;${d.lateBy}&lt;/td&gt;
+      &lt;td&gt;&lt;span class="status-badge ${stCls}"&gt;${d.status}&lt;/span&gt;${manualBadge}&lt;/td&gt;
+      &lt;td&gt;${locationHtml}&lt;/td&gt;
+    &lt;/tr&gt;`;
+  }).join('');
+}
+&nbsp;
+// ══════════════════════════════════════════════════════════════════════════
+// EXPORT
+// ══════════════════════════════════════════════════════════════════════════
+<span class="cstat-no" title="statement not covered" >window.exportAttendance = <span class="fstat-no" title="function not covered" >fu</span>nction(format) {</span>
+<span class="cstat-no" title="statement not covered" >  if (format === 'csv') {</span>
+    const headers = <span class="cstat-no" title="statement not covered" >['Date','Day','Check In','Check Out','Hours','Late By','Status'];</span>
+    const rows = <span class="cstat-no" title="statement not covered" >monthlyData</span>
+      .filter(<span class="fstat-no" title="function not covered" >d </span>=&gt; <span class="cstat-no" title="statement not covered" >!d.isWeekend)</span>
+      .map(<span class="fstat-no" title="function not covered" >d </span>=&gt; <span class="cstat-no" title="statement not covered" >[d.dateStr, d.dayStr, d.checkIn, d.checkOut, d.hours, d.lateBy, d.status]</span>
+        .map(<span class="fstat-no" title="function not covered" >c </span>=&gt; <span class="cstat-no" title="statement not covered" >`"${c}"`)</span>.join(','));
+&nbsp;
+    const csv  = <span class="cstat-no" title="statement not covered" >[headers.join(','), ...rows].join('\n');</span>
+    const blob = <span class="cstat-no" title="statement not covered" >new Blob([csv], { type: 'text/csv;charset=utf-8;' });</span>
+    const url  = <span class="cstat-no" title="statement not covered" >URL.createObjectURL(blob);</span>
+    const a    = <span class="cstat-no" title="statement not covered" >document.createElement('a');</span>
+    const monthLabel = <span class="cstat-no" title="statement not covered" >document.getElementById('monthNavLabel')?.textContent.replace(' ', '_') || 'month';</span>
+<span class="cstat-no" title="statement not covered" >    a.href = url; <span class="cstat-no" title="statement not covered" ></span>a.download = `EmpTrack_Attendance_${monthLabel}.csv`;</span>
+<span class="cstat-no" title="statement not covered" >    a.click(); <span class="cstat-no" title="statement not covered" ></span>URL.revokeObjectURL(url);</span>
+&nbsp;
+  } else <span class="cstat-no" title="statement not covered" >if (format === 'print') {</span>
+<span class="cstat-no" title="statement not covered" >    window.print();</span>
+  }
+};
+&nbsp;
+// ══════════════════════════════════════════════════════════════════════════
+// LEAVE INTEGRATION (auto-mark for approved leaves)
+// ══════════════════════════════════════════════════════════════════════════
+function <span class="fstat-no" title="function not covered" >renderLeaveIntegration(</span>) {
+  const card = <span class="cstat-no" title="statement not covered" >document.getElementById('leaveIntegrationCard');</span>
+<span class="cstat-no" title="statement not covered" >  if (!card) <span class="cstat-no" title="statement not covered" >return;</span></span>
+&nbsp;
+  // Mock approved leaves for demonstration
+  const mockLeaves = <span class="cstat-no" title="statement not covered" >[</span>
+    { date:'17 Mar 2026', type:'Annual Leave',   duration:'Full Day',  status:'Approved', autoMarked:true },
+    { date:'20 Mar 2026', type:'Sick Leave',     duration:'Half Day',  status:'Approved', autoMarked:true },
+    { date:'25 Mar 2026', type:'Casual Leave',   duration:'Full Day',  status:'Pending',  autoMarked:false },
+    { date:'01 Apr 2026', type:'Annual Leave',   duration:'Full Day',  status:'Approved', autoMarked:true },
+  ];
+&nbsp;
+  const tbody = <span class="cstat-no" title="statement not covered" >document.getElementById('leaveIntegrationBody');</span>
+<span class="cstat-no" title="statement not covered" >  if (tbody) {</span>
+<span class="cstat-no" title="statement not covered" >    tbody.innerHTML = mockLeaves.map(<span class="fstat-no" title="function not covered" >lv</span> =&gt; <span class="cstat-no" title="statement not covered" >`&lt;tr&gt;</span></span>
+      &lt;td style="font-weight:500;"&gt;${lv.date}&lt;/td&gt;
+      &lt;td&gt;${lv.type}&lt;/td&gt;
+      &lt;td&gt;${lv.duration}&lt;/td&gt;
+      &lt;td&gt;&lt;span class="status-badge ${lv.status === 'Approved' ? 'approved' : 'pending'}"&gt;${lv.status}&lt;/span&gt;&lt;/td&gt;
+      &lt;td&gt;
+        ${lv.autoMarked
+          ? `&lt;span class="leave-auto-badge"&gt;&lt;i class="fas fa-check-circle"&gt;&lt;/i&gt; Auto-marked&lt;/span&gt;`
+          : `&lt;span style="color:var(--text-muted);font-size:0.8rem;"&gt;Pending approval&lt;/span&gt;`}
+      &lt;/td&gt;
+    &lt;/tr&gt;`).join('');
+  }
+<span class="cstat-no" title="statement not covered" >  card.style.display = 'block';</span>
+}
+&nbsp;
+// ══════════════════════════════════════════════════════════════════════════
+// GRACE SETTINGS MODAL (Admin / Manager)
+// ══════════════════════════════════════════════════════════════════════════
+function <span class="fstat-no" title="function not covered" >injectGraceBtn(</span>) {
+  // Add a settings button to page header area
+  const topbar = <span class="cstat-no" title="statement not covered" >document.querySelector('.topbar-right');</span>
+<span class="cstat-no" title="statement not covered" >  if (!topbar) <span class="cstat-no" title="statement not covered" >return;</span></span>
+  const btn = <span class="cstat-no" title="statement not covered" >document.createElement('button');</span>
+<span class="cstat-no" title="statement not covered" >  btn.className = 'topbar-btn';</span>
+<span class="cstat-no" title="statement not covered" >  btn.title = 'Grace Period Settings';</span>
+<span class="cstat-no" title="statement not covered" >  btn.innerHTML = '&lt;i class="fas fa-sliders"&gt;&lt;/i&gt;';</span>
+<span class="cstat-no" title="statement not covered" >  btn.onclick = <span class="fstat-no" title="function not covered" >()</span> =&gt; <span class="cstat-no" title="statement not covered" >openGraceSettingsModal();</span></span>
+<span class="cstat-no" title="statement not covered" >  topbar.insertBefore(btn, topbar.firstChild);</span>
+}
+&nbsp;
+function <span class="fstat-no" title="function not covered" >openGraceSettingsModal(</span>) {
+<span class="cstat-no" title="statement not covered" >  document.getElementById('gracePeriodInput').value  = CONFIG.gracePeriodMins;</span>
+<span class="cstat-no" title="statement not covered" >  document.getElementById('officeStartInput').value  = `${String(CONFIG.officeStartHour).padStart(2,'0')}:${String(CONFIG.officeStartMin).padStart(2,'0')}`;</span>
+<span class="cstat-no" title="statement not covered" >  document.getElementById('halfDayCutoffInput').value = `${String(CONFIG.halfDayCutoffHour).padStart(2,'0')}:00`;</span>
+<span class="cstat-no" title="statement not covered" >  openModal('graceSettingsModal');</span>
+}
+&nbsp;
+<span class="cstat-no" title="statement not covered" >window.saveGraceSettings = <span class="fstat-no" title="function not covered" >fu</span>nction() {</span>
+  const gp   = <span class="cstat-no" title="statement not covered" >parseInt(document.getElementById('gracePeriodInput').value) || 15;</span>
+  const start = <span class="cstat-no" title="statement not covered" >document.getElementById('officeStartInput').value;</span>
+  const half  = <span class="cstat-no" title="statement not covered" >document.getElementById('halfDayCutoffInput').value;</span>
+  const [sh, sm] = <span class="cstat-no" title="statement not covered" >start.split(':').map(Number);</span>
+  const [hh]     = <span class="cstat-no" title="statement not covered" >half.split(':').map(Number);</span>
+&nbsp;
+<span class="cstat-no" title="statement not covered" >  CONFIG.gracePeriodMins   = gp;</span>
+<span class="cstat-no" title="statement not covered" >  CONFIG.officeStartHour   = sh;</span>
+<span class="cstat-no" title="statement not covered" >  CONFIG.officeStartMin    = sm;</span>
+<span class="cstat-no" title="statement not covered" >  CONFIG.halfDayCutoffHour = hh;</span>
+&nbsp;
+<span class="cstat-no" title="statement not covered" >  localStorage.setItem('emptrack_att_config', JSON.stringify(CONFIG));</span>
+<span class="cstat-no" title="statement not covered" >  closeModal('graceSettingsModal');</span>
+<span class="cstat-no" title="statement not covered" >  showToast('Settings saved. Grace period: ' + gp + ' min.', 'success');</span>
+&nbsp;
+  const user = <span class="cstat-no" title="statement not covered" >getCurrentUser();</span>
+<span class="cstat-no" title="statement not covered" >  if (user) <span class="cstat-no" title="statement not covered" >generateTableData(user);</span></span>
+};
+&nbsp;
+// ══════════════════════════════════════════════════════════════════════════
+// UTILITIES
+// ══════════════════════════════════════════════════════════════════════════
+function <span class="fstat-no" title="function not covered" >fmtTime(</span>date) {
+<span class="cstat-no" title="statement not covered" >  return date.toLocaleTimeString('en-US', { hour:'2-digit', minute:'2-digit', hour12:true });</span>
+}
+&nbsp;
+function <span class="fstat-no" title="function not covered" >formatHM(</span>seconds) {
+  const h = <span class="cstat-no" title="statement not covered" >Math.floor(seconds / 3600);</span>
+  const m = <span class="cstat-no" title="statement not covered" >Math.floor((seconds % 3600) / 60);</span>
+<span class="cstat-no" title="statement not covered" >  return `${h}h ${m}m`;</span>
+}
+&nbsp;
+function <span class="fstat-no" title="function not covered" >calcLateMinutes(</span>date) {
+  const nowMin  = <span class="cstat-no" title="statement not covered" >date.getHours() * 60 + date.getMinutes();</span>
+  const startMin = <span class="cstat-no" title="statement not covered" >CONFIG.officeStartHour * 60 + CONFIG.officeStartMin + CONFIG.gracePeriodMins;</span>
+<span class="cstat-no" title="statement not covered" >  return Math.max(0, nowMin - startMin);</span>
+}
+&nbsp;
+function <span class="fstat-no" title="function not covered" >toHHMM(</span>totalMins) {
+  const h = <span class="cstat-no" title="statement not covered" >Math.floor(totalMins / 60);</span>
+  const m = <span class="cstat-no" title="statement not covered" >totalMins % 60;</span>
+  const ampm = <span class="cstat-no" title="statement not covered" >h &lt; 12 ? 'AM' : 'PM';</span>
+  const h12  = <span class="cstat-no" title="statement not covered" >h % 12 || 12;</span>
+<span class="cstat-no" title="statement not covered" >  return `${String(h12).padStart(2,'0')}:${String(m).padStart(2,'0')} ${ampm}`;</span>
+}
+&nbsp;
+function <span class="fstat-no" title="function not covered" >calcHoursFromStrings(</span>inStr, outStr) {
+<span class="cstat-no" title="statement not covered" >  if (!inStr || !outStr || inStr === '—' || outStr === '—') <span class="cstat-no" title="statement not covered" >return 0;</span></span>
+  const parse = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >s </span>=&gt; {</span>
+    const [time, ampm] = <span class="cstat-no" title="statement not covered" >s.split(' ');</span>
+    let [h, m] = <span class="cstat-no" title="statement not covered" >time.split(':').map(Number);</span>
+<span class="cstat-no" title="statement not covered" >    if (ampm === 'PM' &amp;&amp; h !== 12) <span class="cstat-no" title="statement not covered" >h += 12;</span></span>
+<span class="cstat-no" title="statement not covered" >    if (ampm === 'AM' &amp;&amp; h === 12) <span class="cstat-no" title="statement not covered" >h = 0;</span></span>
+<span class="cstat-no" title="statement not covered" >    return h * 60 + m;</span>
+  };
+<span class="cstat-no" title="statement not covered" >  return Math.max(0, (parse(outStr) - parse(inStr)) / 60);</span>
+}
+&nbsp;
+function <span class="fstat-no" title="function not covered" >setTextContent(</span>id, text) {
+  const el = <span class="cstat-no" title="statement not covered" >document.getElementById(id);</span>
+<span class="cstat-no" title="statement not covered" >  if (el) <span class="cstat-no" title="statement not covered" >el.textContent = text;</span></span>
+}
+&nbsp;
+// ── Toast Notifications ────────────────────────────────────────────────────
+function <span class="fstat-no" title="function not covered" >showToast(</span>message, type = <span class="branch-0 cbranch-no" title="branch not covered" >'info')</span> {
+  let container = <span class="cstat-no" title="statement not covered" >document.getElementById('toastContainer');</span>
+<span class="cstat-no" title="statement not covered" >  if (!container) {</span>
+<span class="cstat-no" title="statement not covered" >    container = document.createElement('div');</span>
+<span class="cstat-no" title="statement not covered" >    container.id = 'toastContainer';</span>
+<span class="cstat-no" title="statement not covered" >    container.style.cssText = 'position:fixed;bottom:28px;right:28px;z-index:9999;display:flex;flex-direction:column;gap:10px;';</span>
+<span class="cstat-no" title="statement not covered" >    document.body.appendChild(container);</span>
+  }
+&nbsp;
+  const colors = <span class="cstat-no" title="statement not covered" >{ success:'#34d399', error:'#f87171', warning:'#fbbf24', info:'#818cf8' };</span>
+  const icons  = <span class="cstat-no" title="statement not covered" >{ success:'fa-circle-check', error:'fa-circle-exclamation', warning:'fa-triangle-exclamation', info:'fa-circle-info' };</span>
+&nbsp;
+  const toast = <span class="cstat-no" title="statement not covered" >document.createElement('div');</span>
+<span class="cstat-no" title="statement not covered" >  toast.style.cssText = `</span>
+    background:var(--bg-card);border:1px solid ${colors[type]};
+    border-radius:var(--radius-md);padding:12px 18px;
+    display:flex;align-items:center;gap:10px;
+    font-size:0.86rem;font-weight:500;color:var(--text-primary);
+    box-shadow:var(--shadow-md);min-width:260px;max-width:380px;
+    animation:slideDown 0.3s ease;
+  `;
+<span class="cstat-no" title="statement not covered" >  toast.innerHTML = `&lt;i class="fas ${icons[type]}" style="color:${colors[type]};flex-shrink:0;"&gt;&lt;/i&gt;${message}`;</span>
+<span class="cstat-no" title="statement not covered" >  container.appendChild(toast);</span>
+&nbsp;
+<span class="cstat-no" title="statement not covered" >  setTimeout(<span class="fstat-no" title="function not covered" >()</span> =&gt; { <span class="cstat-no" title="statement not covered" >toast.style.opacity='0'; <span class="cstat-no" title="statement not covered" ></span>toast.style.transition='opacity 0.3s'; <span class="cstat-no" title="statement not covered" ></span>setTimeout(<span class="fstat-no" title="function not covered" >()</span> =&gt; <span class="cstat-no" title="statement not covered" >toast.remove(),</span> 300); </span>}, 4000);</span>
+}
+&nbsp;
+// ── Session display ────────────────────────────────────────────────────────
+function <span class="fstat-no" title="function not covered" >updateSessionDisplayLoop(</span>) {
+  function <span class="fstat-no" title="function not covered" >tick(</span>) {
+    const last     = <span class="cstat-no" title="statement not covered" >parseInt(localStorage.getItem('emptrack_last_active') || Date.now().toString());</span>
+    const elapsed  = <span class="cstat-no" title="statement not covered" >Date.now() - last;</span>
+    const remaining = <span class="cstat-no" title="statement not covered" >Math.max(0, 30 * 60 * 1000 - elapsed);</span>
+    const mins = <span class="cstat-no" title="statement not covered" >Math.floor(remaining / 60000);</span>
+    const secs = <span class="cstat-no" title="statement not covered" >Math.floor((remaining % 60000) / 1000);</span>
+<span class="cstat-no" title="statement not covered" >    setTextContent('sessionTimerDisplay', `${mins}:${secs.toString().padStart(2,'0')}`);</span>
+    const timer = <span class="cstat-no" title="statement not covered" >document.getElementById('sessionTimer');</span>
+<span class="cstat-no" title="statement not covered" >    if (timer &amp;&amp; remaining &lt; 2 * 60 * 1000) <span class="cstat-no" title="statement not covered" >timer.classList.add('warning');</span></span>
+  }
+<span class="cstat-no" title="statement not covered" >  tick();</span>
+<span class="cstat-no" title="statement not covered" >  setInterval(tick, 1000);</span>
+}
+&nbsp;</pre></td></tr></table></pre>
+
+                <div class='push'></div><!-- for sticky footer -->
+            </div><!-- /wrapper -->
+            <div class='footer quiet pad2 space-top1 center small'>
+                Code coverage generated by
+                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
+                at 2026-03-18T03:43:56.774Z
+            </div>
+        <script src="prettify.js"></script>
+        <script>
+            window.onload = function () {
+                prettyPrint();
+            };
+        </script>
+        <script src="sorter.js"></script>
+        <script src="block-navigation.js"></script>
+    </body>
+</html>
+    

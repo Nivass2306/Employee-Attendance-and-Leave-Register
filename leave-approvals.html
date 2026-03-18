@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leave Approvals – EmpTrack</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .approval-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .approval-grid {
+      display: grid;
+      gap: 16px;
+    }
+    .req-item {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex; align-items: flex-start; gap: 20px;
+      transition: var(--trans-normal);
+      cursor: pointer;
+    }
+    .req-item:hover { border-color: var(--primary-light); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    .req-item.escalated { border-color: #fbbf24; }
+    
+    .req-avatar {
+      width: 50px; height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; font-weight: 700; color: white;
+      flex-shrink: 0;
+    }
+    .req-content { flex: 1; min-width: 0; }
+    .req-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+    .req-name { font-size: 1rem; font-weight: 700; }
+    .req-role { font-size: 0.75rem; color: var(--text-muted); }
+    .req-meta { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.85rem; margin-bottom: 12px; }
+    .req-meta-item { display: flex; align-items: center; gap: 6px; color: var(--text-secondary); }
+    .req-meta-item i { color: var(--primary-light); }
+    .req-reason {
+      background: rgba(255,255,255,0.02);
+      padding: 12px; border-radius: var(--radius-sm);
+      font-size: 0.85rem; color: var(--text-muted); font-style: italic;
+      border-left: 2px solid var(--border);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .req-actions { display: flex; flex-direction: column; gap: 10px; width: 140px; flex-shrink: 0; }
+    
+    .btn-approve { background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid rgba(16,185,129,0.3); }
+    .btn-approve:hover { background: #10b981; color: white; border-color: #10b981; }
+    .btn-reject { background: rgba(239,68,68,0.15); color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+    .btn-reject:hover { background: #ef4444; color: white; border-color: #ef4444; }
+    .btn-escalate { background: rgba(245,158,11,0.15); color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
+    .btn-escalate:hover { background: #f59e0b; color: white; border-color: #f59e0b; }
+    
+    .detail-section { margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .ds-title { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 12px; }
+    
+    .reason-box {
+      background: var(--bg-input); padding: 14px;
+      border-radius: var(--radius-md); border-left: 3px solid var(--primary);
+      font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5;
+    }
+
+    #actionComment {
+      width: 100%; min-height: 80px; padding: 12px;
+      background: var(--bg-input); border: 1px solid var(--border);
+      color: white; border-radius: var(--radius-md); font-family: inherit;
+      resize: vertical; margin-bottom: 16px;
+    }
+    #actionComment:focus { outline: none; border-color: var(--primary); }
+    
+    .action-row { display: flex; gap: 12px; justify-content: flex-end; }
+  </style>
+    <!-- PREMIUM UX LIBRARIES -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
+    <link rel="stylesheet" type="text/css" href="https://npmcdn.com/flatpickr/dist/themes/dark.css">
+    <style>
+      .dataTables_wrapper { border:1px solid rgba(255,255,255,0.05); padding:10px; border-radius:12px; background:var(--bg-card); color:var(--text-primary); }
+      .dataTables_wrapper .dataTables_length, .dataTables_wrapper .dataTables_filter, .dataTables_wrapper .dataTables_info, .dataTables_wrapper .dataTables_processing, .dataTables_wrapper .dataTables_paginate { color: var(--text-primary); margin-bottom:10px; }
+      table.dataTable tbody tr { background-color: transparent !important; }
+      .swal2-popup { font-family: 'Inter', sans-serif !important; border: 1px solid rgba(99,102,241,0.3) !important; border-radius: 16px !important; }
+      .flatpickr-calendar { box-shadow: 0 10px 40px rgba(0,0,0,0.8) !important; border: 1px solid var(--primary-light) !important; }
+    </style>
+</head>
+<body class="app-body">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo-icon"><i class="fas fa-fingerprint"></i></div>
+      <div>
+        <div class="sidebar-title">EmpTrack</div>
+        <div class="sidebar-subtitle">Employee Portal</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav" id="sidebarNav"></nav>
+    <div class="sidebar-user" id="sidebarUser">
+      <div class="user-avatar" id="sidebarAvatar"></div>
+      <div class="user-info">
+        <div class="user-name" id="sidebarName">Loading...</div>
+        <div class="user-role" id="sidebarRole"></div>
+      </div>
+      <span class="role-badge" id="sidebarRoleBadge"></span>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="topbar-btn" id="mobileMenuBtn" style="display:none;" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+        <div>
+          <div class="page-title">Leave Approvals</div>
+          <div class="breadcrumb">Home / Management / Approvals</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="session-timer" id="sessionTimer"><i class="fas fa-clock"></i><span>Session: <span id="sessionTimerDisplay">30:00</span></span></div>
+        <div class="topbar-user" onclick="window.location.href='profile.html'">
+          <div class="topbar-avatar" id="topbarAvatar"></div>
+          <span class="topbar-username" id="topbarName"></span>
+          <i class="fas fa-chevron-down" style="font-size:0.7rem;color:var(--text-muted);"></i>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <div class="approval-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Leave Workflow Queue</div>
+            <div class="card-subtitle">Multi-level approval queue with escalation monitoring.</div>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="exportQueue()"><i class="fas fa-download"></i> Export Queue</button>
+        </div>
+        
+        <div class="page-tabs" id="tabContainer">
+          <!-- JS generated to show counts -->
+        </div>
+
+        <div id="actionAlert" style="display:none;margin-bottom:16px;"></div>
+
+        <div class="approval-grid" id="approvalGrid">
+          <!-- Injected via JS -->
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Detailed Review / Action Modal -->
+  <div class="modal" id="reviewModal">
+    <div class="modal-content" style="max-width:650px; background:var(--bg-card);">
+      <div class="modal-header" style="border-bottom: 1px solid var(--border);">
+        <h3 class="modal-title">Review Request</h3>
+        <button class="modal-close" onclick="closeModal('reviewModal')"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body" id="reviewBody">
+        <!-- JS Injected Content -->
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/leave-approvals.js"></script>
+</body>
+</html>
+

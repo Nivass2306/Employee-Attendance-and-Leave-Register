@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics Hub – EmpTrack Admin</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .admin-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 24px; }
+    
+    .builder-grid { display: grid; grid-template-columns: 300px 1fr; gap: 24px; }
+    .builder-sidebar { background: var(--bg-input); padding: 20px; border-radius: var(--radius-md); border: 1px solid var(--border); }
+    .builder-main { border: 1px dashed var(--border); border-radius: var(--radius-md); padding: 24px; text-align: center; }
+    
+    .field-checkbox { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 0.85rem; padding: 8px; border-radius: 6px; background: rgba(255,255,255,0.02); border: 1px solid var(--border); cursor: pointer; transition: 0.2s; }
+    .field-checkbox:hover { border-color: var(--primary); background: rgba(99,102,241,0.05); }
+    
+    .schedule-box { padding: 16px; border-radius: var(--radius-md); background: var(--bg-card); border: 1px solid var(--border); margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
+  </style>
+    <!-- PREMIUM UX LIBRARIES -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
+    <link rel="stylesheet" type="text/css" href="https://npmcdn.com/flatpickr/dist/themes/dark.css">
+    <style>
+      .dataTables_wrapper { border:1px solid rgba(255,255,255,0.05); padding:10px; border-radius:12px; background:var(--bg-card); color:var(--text-primary); }
+      .dataTables_wrapper .dataTables_length, .dataTables_wrapper .dataTables_filter, .dataTables_wrapper .dataTables_info, .dataTables_wrapper .dataTables_processing, .dataTables_wrapper .dataTables_paginate { color: var(--text-primary); margin-bottom:10px; }
+      table.dataTable tbody tr { background-color: transparent !important; }
+      .swal2-popup { font-family: 'Inter', sans-serif !important; border: 1px solid rgba(99,102,241,0.3) !important; border-radius: 16px !important; }
+      .flatpickr-calendar { box-shadow: 0 10px 40px rgba(0,0,0,0.8) !important; border: 1px solid var(--primary-light) !important; }
+    </style>
+</head>
+<body class="app-body">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo-icon"><i class="fas fa-fingerprint"></i></div>
+      <div>
+        <div class="sidebar-title">EmpTrack</div>
+        <div class="sidebar-subtitle">Admin Portal</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav" id="sidebarNav"></nav>
+    <div class="sidebar-user" id="sidebarUser">
+      <div class="user-avatar" id="sidebarAvatar"></div>
+      <div class="user-info">
+        <div class="user-name" id="sidebarName">Loading...</div>
+        <div class="user-role" id="sidebarRole"></div>
+      </div>
+      <span class="role-badge" id="sidebarRoleBadge"></span>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="topbar-btn" id="mobileMenuBtn" style="display:none;" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+        <div>
+          <div class="page-title">Analytics & Custom Reports</div>
+          <div class="breadcrumb">Home / Admin / Reports Hub</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="session-timer" id="sessionTimer"><i class="fas fa-clock"></i><span>Session: <span id="sessionTimerDisplay">30:00</span></span></div>
+        <div class="topbar-user" onclick="window.location.href='profile.html'">
+          <div class="topbar-avatar" id="topbarAvatar"></div>
+          <span class="topbar-username" id="topbarName"></span>
+          <i class="fas fa-chevron-down" style="font-size:0.7rem;color:var(--text-muted);"></i>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <div class="page-tabs" style="margin-bottom: 24px;">
+        <button class="page-tab active" onclick="switchTab('custom', this)">Custom Report Builder</button>
+        <button class="page-tab" onclick="switchTab('compliance', this)">Labor Compliance</button>
+        <button class="page-tab" onclick="switchTab('scheduled', this)">Automated Schedules</button>
+        <button class="page-tab" onclick="switchTab('widgets', this)">Dashboard Config</button>
+      </div>
+
+      <div id="alertContainer" style="display:none;margin-bottom:16px;"></div>
+
+      <!-- TAB: Custom Report Builder -->
+      <div id="tab-custom" class="tab-pane active">
+        <div class="admin-card">
+          <div style="margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;">
+             <div>
+               <h3 style="font-size:1.1rem;"><i class="fas fa-wand-magic-sparkles" style="color:var(--primary);"></i> Dynamic Query Builder</h3>
+               <p style="font-size:0.85rem;color:var(--text-muted);">Select required metadata dimensions to construct custom CSV grids.</p>
+             </div>
+             <button class="btn btn-primary" onclick="generateCustomReport()"><i class="fas fa-play"></i> Generate & Export</button>
+          </div>
+          
+          <div class="builder-grid">
+            <div class="builder-sidebar">
+              <h4 style="margin-bottom:16px;font-size:0.9rem;text-transform:uppercase;color:var(--text-secondary);">Select Data Fields</h4>
+              
+              <div style="font-weight:600;font-size:0.85rem;margin-bottom:8px;color:var(--text-primary);">Employee Metadata</div>
+              <label class="field-checkbox"><input type="checkbox" value="employeeId" checked disabled> Employee ID (Mandatory)</label>
+              <label class="field-checkbox"><input type="checkbox" value="name" checked> Full Name</label>
+              <label class="field-checkbox"><input type="checkbox" value="department" checked> Department</label>
+              <label class="field-checkbox"><input type="checkbox" value="status"> Employment Status</label>
+              
+              <div style="font-weight:600;font-size:0.85rem;margin-top:20px;margin-bottom:8px;color:var(--text-primary);">Attendance Metrics (30 Days)</div>
+              <label class="field-checkbox"><input type="checkbox" value="attPercent"> Attendance Target %</label>
+              <label class="field-checkbox"><input type="checkbox" value="presentDays"> Days Present</label>
+              <label class="field-checkbox"><input type="checkbox" value="lateCount"> Total Late Occurrences</label>
+              <label class="field-checkbox"><input type="checkbox" value="avgPunchIn"> Average Punch-In Time</label>
+
+              <div style="font-weight:600;font-size:0.85rem;margin-top:20px;margin-bottom:8px;color:var(--text-primary);">Leave Accruals</div>
+              <label class="field-checkbox"><input type="checkbox" value="leaveTaken"> Total Leaves Taken</label>
+              <label class="field-checkbox"><input type="checkbox" value="annBal"> Annual Leave Balance</label>
+            </div>
+            
+            <div class="builder-main">
+              <i class="fas fa-table" style="font-size:4rem;color:rgba(255,255,255,0.05);margin-bottom:16px;"></i>
+              <h3 style="font-size:1.1rem;margin-bottom:8px;">Live Grid Preview</h3>
+              <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:20px;">The data matrix will be processed into raw CSV conforming strictly to the toggled configuration parameters.</p>
+              
+              <div style="display:flex;gap:12px;justify-content:center;">
+                <select class="form-input form-select no-icon" id="exportFormat" style="width:160px;margin:0;">
+                  <option value="csv">.CSV (Raw Data)</option>
+                  <option value="json">.JSON (Developer)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: Compliance -->
+      <div id="tab-compliance" class="tab-pane" style="display:none;">
+        <div class="admin-card">
+          <h3 style="margin-bottom:8px;color:#10b981;"><i class="fas fa-scale-balanced"></i> Labor Compliance Tracking</h3>
+          <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:24px;">Regulatory reports screening strict hourly constraints and legal minimum mandatory rest properties.</p>
+          
+          <table class="data-table">
+            <thead><tr><th>Compliance Metric</th><th>Violation Threshold</th><th>Current State</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>Working Hours Policy</strong><div style="font-size:0.75rem;color:var(--text-muted);">Max permissible consecutive weekly hours.</div></td>
+                <td>> 48 Hrs / Week</td>
+                <td><span style="color:#10b981;"><i class="fas fa-check"></i> 0 Violations</span></td>
+                <td><button class="btn btn-sm btn-outline">Audit Employees</button></td>
+              </tr>
+              <tr>
+                <td><strong>Minimum Rest Windows</strong><div style="font-size:0.75rem;color:var(--text-muted);">Mandatory 11hr gap between shifts.</div></td>
+                <td>< 11 Hrs Rest</td>
+                <td><span style="color:#f59e0b;"><i class="fas fa-triangle-exclamation"></i> 2 Warnings</span></td>
+                <td><button class="btn btn-sm btn-outline" style="border-color:#f59e0b;color:#f59e0b;">View Incidents</button></td>
+              </tr>
+              <tr>
+                <td><strong>Maternity Leave Allotments</strong><div style="font-size:0.75rem;color:var(--text-muted);">Legal 26 week compliance mapping.</div></td>
+                <td>< 182 Days Quota</td>
+                <td><span style="color:#10b981;"><i class="fas fa-check"></i> Compliant Policy</span></td>
+                <td><button class="btn btn-sm btn-outline">Review Quota</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB: Scheduled Generation -->
+      <div id="tab-scheduled" class="tab-pane" style="display:none;">
+        <div class="admin-card">
+          <div style="display:flex;justify-content:space-between;margin-bottom:20px;">
+             <div>
+               <h3 style="font-size:1.1rem;"><i class="fas fa-clock-rotate-left" style="color:var(--primary);"></i> Automated Generation Engine</h3>
+               <p style="font-size:0.85rem;color:var(--text-muted);">Dispatch reports directly to distribution lists via configured time signatures.</p>
+             </div>
+             <button class="btn btn-outline btn-sm"><i class="fas fa-plus"></i> New Schedule</button>
+          </div>
+          
+          <div class="schedule-box">
+             <div>
+               <div style="font-weight:600;margin-bottom:4px;color:var(--primary-light);">Monthly Leave Absences Summary</div>
+               <div style="font-size:0.8rem;color:var(--text-muted);"><i class="fas fa-envelope"></i> admin@company.com, hr-team@company.com</div>
+               <div style="font-size:0.8rem;color:var(--text-muted);margin-top:4px;"><i class="fas fa-file-csv"></i> Format: .CSV</div>
+             </div>
+             <div style="text-align:right;">
+                <div style="font-family:monospace;background:rgba(255,255,255,0.05);padding:4px 8px;border-radius:4px;font-size:0.8rem;border:1px solid var(--border);margin-bottom:8px;">CRON: 0 0 1 * * (1st of Month)</div>
+                <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+             </div>
+          </div>
+
+          <div class="schedule-box">
+             <div>
+               <div style="font-weight:600;margin-bottom:4px;color:var(--primary-light);">Weekly Overtime & Late Deductions</div>
+               <div style="font-size:0.8rem;color:var(--text-muted);"><i class="fas fa-envelope"></i> payroll@company.com</div>
+               <div style="font-size:0.8rem;color:var(--text-muted);margin-top:4px;"><i class="fas fa-file-excel"></i> Format: .XLSX</div>
+             </div>
+             <div style="text-align:right;">
+                <div style="font-family:monospace;background:rgba(255,255,255,0.05);padding:4px 8px;border-radius:4px;font-size:0.8rem;border:1px solid var(--border);margin-bottom:8px;">CRON: 0 18 * * 5 (Fri 6:00 PM)</div>
+                <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+             </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- TAB: Dashboard Widgets -->
+      <div id="tab-widgets" class="tab-pane" style="display:none;">
+         <div class="admin-card">
+           <h3 style="font-size:1.1rem;margin-bottom:16px;"><i class="fas fa-layer-group"></i> Global Base Level Widgets Configuration</h3>
+           <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:24px;">Configure UI components and quick-panels rendered on standard Employee and Manager viewports.</p>
+           
+           <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+             <div style="border:1px solid var(--border);border-radius:var(--radius-md);padding:16px;">
+               <div style="font-weight:600;margin-bottom:12px;border-bottom:1px solid var(--border);padding-bottom:8px;color:var(--primary);">Employee Dashboard Profile</div>
+               <label style="display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:0.85rem;"><input type="checkbox" checked> Top KPI Statistic Row</label>
+               <label style="display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:0.85rem;"><input type="checkbox" checked> 7-Day Mini Attendance Table</label>
+               <label style="display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:0.85rem;"><input type="checkbox" checked> Leave Accrual Ring Charts</label>
+               <label style="display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:0.85rem;"><input type="checkbox"> Display Manager Contact Info</label>
+             </div>
+             
+             <div style="border:1px solid var(--border);border-radius:var(--radius-md);padding:16px;">
+               <div style="font-weight:600;margin-bottom:12px;border-bottom:1px solid var(--border);padding-bottom:8px;color:var(--primary);">Manager Views (Team Stats)</div>
+               <label style="display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:0.85rem;"><input type="checkbox" checked> Real-time Activity Web-Sockets Indicator</label>
+               <label style="display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:0.85rem;"><input type="checkbox" checked> Daily Breakdown Donut Graph</label>
+               <label style="display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:0.85rem;"><input type="checkbox" checked> Team Leave Overlap Heatmap</label>
+               <label style="display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:0.85rem;"><input type="checkbox"> Override "Delete" permissions on grid data</label>
+             </div>
+           </div>
+           <button class="btn btn-primary" style="margin-top:24px;" onclick="showAlert('Widget layouts deployed to all instances globally.','success')">Deploy Dashboards</button>
+         </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/admin-reports.js"></script>
+</body>
+</html>
+

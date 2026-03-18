@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Announcements & Broadcasts – EmpTrack</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .admin-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 24px; }
+  </style>
+    <!-- PREMIUM UX LIBRARIES -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
+    <link rel="stylesheet" type="text/css" href="https://npmcdn.com/flatpickr/dist/themes/dark.css">
+    <style>
+      .dataTables_wrapper { border:1px solid rgba(255,255,255,0.05); padding:10px; border-radius:12px; background:var(--bg-card); color:var(--text-primary); }
+      .dataTables_wrapper .dataTables_length, .dataTables_wrapper .dataTables_filter, .dataTables_wrapper .dataTables_info, .dataTables_wrapper .dataTables_processing, .dataTables_wrapper .dataTables_paginate { color: var(--text-primary); margin-bottom:10px; }
+      table.dataTable tbody tr { background-color: transparent !important; }
+      .swal2-popup { font-family: 'Inter', sans-serif !important; border: 1px solid rgba(99,102,241,0.3) !important; border-radius: 16px !important; }
+      .flatpickr-calendar { box-shadow: 0 10px 40px rgba(0,0,0,0.8) !important; border: 1px solid var(--primary-light) !important; }
+    </style>
+</head>
+<body class="app-body">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo-icon"><i class="fas fa-fingerprint"></i></div>
+      <div>
+        <div class="sidebar-title">EmpTrack</div>
+        <div class="sidebar-subtitle">Admin Portal</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav" id="sidebarNav"></nav>
+    <div class="sidebar-user" id="sidebarUser">
+      <div class="user-avatar" id="sidebarAvatar"></div>
+      <div class="user-info">
+        <div class="user-name" id="sidebarName">Loading...</div>
+        <div class="user-role" id="sidebarRole"></div>
+      </div>
+      <span class="role-badge" id="sidebarRoleBadge"></span>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="topbar-btn" id="mobileMenuBtn" style="display:none;" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+        <div>
+          <div class="page-title">Corporate Announcements</div>
+          <div class="breadcrumb">Home / Admin / Communications</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="session-timer" id="sessionTimer"><i class="fas fa-clock"></i><span>Session: <span id="sessionTimerDisplay">30:00</span></span></div>
+        <div class="topbar-user" onclick="window.location.href='profile.html'">
+          <div class="topbar-avatar" id="topbarAvatar"></div>
+          <span class="topbar-username" id="topbarName"></span>
+          <i class="fas fa-chevron-down" style="font-size:0.7rem;color:var(--text-muted);"></i>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <div id="alertContainer" style="display:none;margin-bottom:16px;"></div>
+
+      <div style="display:grid; grid-template-columns: 1fr 350px; gap: 24px; align-items: start;">
+        
+        <div class="admin-card">
+          <h3 style="font-size:1.1rem;margin-bottom:16px;"><i class="fas fa-bullhorn" style="color:var(--primary);margin-right:8px;"></i> Broadcast New Announcement</h3>
+          <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:24px;">Deploy official corporate comms across targeted employee portals immediately. Banners include real-time Read Receipt Tracking mechanisms.</p>
+          
+          <form id="ancForm">
+            <div class="form-group">
+              <label class="form-label">Internal Message Title (<span id="titleChars">0</span>/80)</label>
+              <input type="text" class="form-input no-icon" id="ancTitle" maxlength="80" required title="Requires clear concise header">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Full Announcement Body</label>
+              <textarea class="form-input no-icon" id="ancBody" rows="5" required placeholder="Type full comprehensive broadcast message..."></textarea>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Target Reach Matrix</label>
+                <select class="form-input form-select" id="ancDept">
+                  <option value="All">Global (All Departments)</option>
+                  <!-- JS dynamically inputs from EMPTRACK_DEPARTMENTS -->
+                  <option value="Engineering">Engineering Team</option>
+                  <option value="Human Resources">Human Resources Only</option>
+                  <option value="Marketing">Marketing Only</option>
+                  <option value="Finance">Finance Department</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Status Alert Priority</label>
+                <select class="form-input form-select" id="ancPriority">
+                  <option value="standard">Standard Notice (Green Banner)</option>
+                  <option value="high">Urgent Escalation (Red Banner)</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="margin-top:20px;">
+              <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Dispatch Announcement</button>
+            </div>
+          </form>
+        </div>
+        
+        <div class="admin-card">
+           <h3 style="font-size:1.1rem;margin-bottom:16px;"><i class="fas fa-chart-line" style="margin-right:8px;"></i> Previous Broadcasts</h3>
+           <p style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:16px;">Monitor reach & explicit acknowledge receipts metrics.</p>
+           
+           <div id="readReceiptList" style="max-height:400px;overflow-y:auto;">
+              <!-- JS rendered -->
+           </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/admin-announcements.js"></script>
+</body>
+</html>
+

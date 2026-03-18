@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leave Management – EmpTrack</title>
+  <meta name="theme-color" content="#1a1560">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/assets/icon-192x192.png">
+  <link rel="stylesheet" href="css/main.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .leave-balance-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px; margin-bottom: 24px;
+    }
+    .leave-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      transition: var(--trans-normal);
+      cursor: pointer;
+    }
+    .leave-card:hover { border-color: rgba(99,102,241,0.3); transform: translateY(-2px); }
+    .leave-card::before {
+      content: ''; position: absolute; left: 0; top: 0;
+      width: 4px; height: 100%;
+    }
+    .leave-card.annual::before { background: #818cf8; }
+    .leave-card.sick::before { background: #34d399; }
+    .leave-card.casual::before { background: #fbbf24; }
+    .leave-card.maternity::before { background: #ec4899; }
+    .leave-card.comp::before { background: #22d3ee; }
+    
+    .lc-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .lc-title { font-size: 0.95rem; font-weight: 600; }
+    .lc-icon { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; }
+    .leave-card.annual .lc-icon { background: rgba(99,102,241,0.15); color: #818cf8; }
+    .leave-card.sick .lc-icon { background: rgba(16,185,129,0.15); color: #34d399; }
+    .leave-card.casual .lc-icon { background: rgba(245,158,11,0.15); color: #fbbf24; }
+    .leave-card.maternity .lc-icon { background: rgba(236,72,153,0.15); color: #ec4899; }
+    .leave-card.comp .lc-icon { background: rgba(34,211,238,0.15); color: #22d3ee; }
+    
+    .lc-stats { display: flex; align-items: flex-end; gap: 8px; margin-bottom: 12px; }
+    .lc-val { font-size: 2rem; font-weight: 800; line-height: 1; }
+    .lc-label { font-size: 0.8rem; color: var(--text-muted); padding-bottom: 3px; }
+    
+    .lc-progress-bg { width: 100%; height: 6px; background: rgba(255,255,255,0.08); border-radius: var(--radius-full); overflow: hidden; }
+    .lc-progress { height: 100%; border-radius: var(--radius-full); transition: width 0.5s ease; }
+    .leave-card.annual .lc-progress { background: #818cf8; }
+    .leave-card.sick .lc-progress { background: #34d399; }
+    .leave-card.casual .lc-progress { background: #fbbf24; }
+    .leave-card.maternity .lc-progress { background: #ec4899; }
+    .leave-card.comp .lc-progress { background: #22d3ee; }
+    
+    .lc-footer { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-muted); margin-top: 6px; }
+
+    .apply-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; position: relative; }
+    
+    .policy-banner {
+      background: rgba(99,102,241,0.08); border: 1px dashed rgba(99,102,241,0.3);
+      padding: 10px 14px; border-radius: var(--radius-md); font-size: 0.8rem;
+      color: var(--text-secondary); margin-bottom: 16px;
+      display: flex; gap: 10px; align-items: flex-start;
+      display: none;
+    }
+    .policy-banner i { color: #818cf8; margin-top: 3px; }
+
+    .btn-draft { background: transparent; border: 1px solid var(--border); color: var(--text-primary); }
+    .btn-draft:hover { background: var(--bg-input); border-color: var(--text-muted); }
+  </style>
+    <!-- PREMIUM UX LIBRARIES -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
+    <link rel="stylesheet" type="text/css" href="https://npmcdn.com/flatpickr/dist/themes/dark.css">
+    <style>
+      .dataTables_wrapper { border:1px solid rgba(255,255,255,0.05); padding:10px; border-radius:12px; background:var(--bg-card); color:var(--text-primary); }
+      .dataTables_wrapper .dataTables_length, .dataTables_wrapper .dataTables_filter, .dataTables_wrapper .dataTables_info, .dataTables_wrapper .dataTables_processing, .dataTables_wrapper .dataTables_paginate { color: var(--text-primary); margin-bottom:10px; }
+      table.dataTable tbody tr { background-color: transparent !important; }
+      .swal2-popup { font-family: 'Inter', sans-serif !important; border: 1px solid rgba(99,102,241,0.3) !important; border-radius: 16px !important; }
+      .flatpickr-calendar { box-shadow: 0 10px 40px rgba(0,0,0,0.8) !important; border: 1px solid var(--primary-light) !important; }
+    </style>
+</head>
+<body class="app-body">
+  <script src="js/pwa.js"></script>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo-icon"><i class="fas fa-fingerprint"></i></div>
+      <div>
+        <div class="sidebar-title">EmpTrack</div>
+        <div class="sidebar-subtitle">Employee Portal</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav" id="sidebarNav"></nav>
+    <div class="sidebar-user" id="sidebarUser">
+      <div class="user-avatar" id="sidebarAvatar"></div>
+      <div class="user-info">
+        <div class="user-name" id="sidebarName">Loading...</div>
+        <div class="user-role" id="sidebarRole"></div>
+      </div>
+      <span class="role-badge" id="sidebarRoleBadge"></span>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="topbar-btn" id="mobileMenuBtn" style="display:none;" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+        <div>
+          <div class="page-title">Leave Management</div>
+          <div class="breadcrumb">Home / Leave Management</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="session-timer" id="sessionTimer"><i class="fas fa-clock"></i><span>Session: <span id="sessionTimerDisplay">30:00</span></span></div>
+        <div class="topbar-user" onclick="window.location.href='profile.html'">
+          <div class="topbar-avatar" id="topbarAvatar"></div>
+          <span class="topbar-username" id="topbarName"></span>
+          <i class="fas fa-chevron-down" style="font-size:0.7rem;color:var(--text-muted);"></i>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <!-- Top dynamic balance grid -->
+      <div class="leave-balance-grid" id="balanceGrid">
+        <!-- JS filled -->
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 350px;gap:24px;margin-bottom:24px;">
+        <!-- Apply Form -->
+        <div class="apply-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+            <h3 style="font-size:1.1rem;margin:0;">Apply for Leave</h3>
+            <span class="status-badge draft" id="draftBadge" style="display:none;"><i class="fas fa-file-pen" style="margin-right:4px;"></i> Draft Saved</span>
+          </div>
+
+          <div id="leaveAlert" style="display:none;"></div>
+          
+          <div class="policy-banner" id="policyBanner">
+            <i class="fas fa-info-circle"></i>
+            <div id="policyText">Select a leave type to view policy rules.</div>
+          </div>
+          
+          <form id="applyLeaveForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Leave Type</label>
+                <select class="form-input form-select" id="leaveType" required onchange="handleLeaveTypeChange()">
+                  <option value="">Select Type</option>
+                  <option value="Annual">Annual Leave</option>
+                  <option value="Sick">Sick Leave</option>
+                  <option value="Casual">Casual Leave</option>
+                  <option value="Compensatory">Compensatory Off</option>
+                  <option value="Maternity_Paternity">Maternity/Paternity Leave</option>
+                  <option value="Unpaid">Unpaid Leave</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Duration</label>
+                <select class="form-input form-select" id="leaveDuration" onchange="toggleHalfDay()" required>
+                  <option value="Full">Full Day(s)</option>
+                  <option value="Half">Half Day</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Start Date</label>
+                <input type="date" class="form-input no-icon" id="startDate" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" id="endDateLabel">End Date</label>
+                <input type="date" class="form-input no-icon" id="endDate" required>
+              </div>
+            </div>
+
+            <div class="form-row" id="halfDaySection" style="display:none;">
+               <div class="form-group">
+                 <label class="form-label">Half Day Portion</label>
+                 <select class="form-input form-select" id="halfDayType">
+                   <option value="First">First Half (Morning)</option>
+                   <option value="Second">Second Half (Afternoon)</option>
+                 </select>
+               </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Reason <span style="font-weight:normal;color:var(--text-muted);font-size:0.75rem;float:right;" id="reasonCharCount">0/200</span></label>
+              <textarea class="form-input no-icon" id="leaveReason" rows="3" placeholder="Briefly describe your reason..." required maxlength="200" style="resize:vertical;" oninput="updateCharCount()"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Supporting Documents (Optional)</label>
+              <div class="file-upload-box" id="fileUploadBox" onclick="document.getElementById('fileInput').click()">
+                <i class="fas fa-camera"></i>
+                <div>Tap to take photo or drag document here</div>
+                <div style="font-size:0.7rem;margin-top:4px;">Medical certificates required for Sick Leave > 2 days (Max 5MB)</div>
+                <input type="file" id="fileInput" style="display:none;" accept="image/*,application/pdf" capture="environment">
+              </div>
+              <div id="fileList"></div>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:20px;margin-top:10px;">
+              <div style="font-size:0.9rem;">
+                Balance: <strong style="color:var(--text-secondary);" id="currentBalanceDisplay">—</strong> | 
+                Cost: <strong style="color:var(--text-accent);" id="calcDays">0 Days</strong>
+              </div>
+              <div style="display:flex; gap:10px;">
+                <button type="button" class="btn btn-draft" style="width:auto;margin:0;" id="saveDraftBtn" onclick="saveDraft()"><i class="fas fa-save"></i> Save Draft</button>
+                <button type="submit" class="btn btn-primary" style="width:auto;margin:0;" id="submitLeaveBtn"><i class="fas fa-paper-plane"></i> Submit</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:24px;">
+          <!-- Upcoming Holidays -->
+          <div class="card">
+            <div class="card-header">
+              <div><div class="card-title">Upcoming Holidays</div><div class="card-subtitle">Public & Company Holidays</div></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px;" id="holidayList">
+              <!-- JS rendered from leave configuration -->
+            </div>
+            <a href="leave-calendar.html" class="btn btn-outline" style="margin-top:16px; width:100%;">View Full Calendar</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- History Table -->
+      <div class="card">
+        <div class="card-header">
+          <div><div class="card-title">My Leave History</div><div class="card-subtitle">Track your past and upcoming requests</div></div>
+          <button class="btn btn-outline btn-sm" onclick="exportMyLeaves()"><i class="fas fa-download"></i> Export CSV</button>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr><th>Type</th><th>Duration</th><th>Applied On</th><th>Days</th><th>Details</th><th>Status</th></tr>
+            </thead>
+            <tbody id="leaveHistoryBody">
+              <!-- Injected via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Request Details Modal -->
+  <div class="modal" id="leaveDetailModal">
+    <div class="modal-content" style="max-width:500px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Leave Request Details</h3>
+        <button class="modal-close" onclick="closeModal('leaveDetailModal')"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body" id="leaveDetailBody">
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/leaves.js"></script>
+</body>
+</html>
+

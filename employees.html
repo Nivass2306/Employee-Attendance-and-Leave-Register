@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Management – EmpTrack Admin</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .admin-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 24px; }
+    .import-zone { border: 2px dashed rgba(99,102,241,0.5); padding: 40px 20px; text-align: center; border-radius: var(--radius-md); background: rgba(99,102,241,0.02); cursor: pointer; transition: 0.2s; }
+    .import-zone:hover { background: rgba(99,102,241,0.08); border-color: var(--primary); }
+    
+    /* Termination Flow Modal */
+    .term-reason-box {
+      border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px; margin-bottom: 12px;
+      cursor: pointer; transition: 0.2s; background: var(--bg-input);
+    }
+    .term-reason-box:hover, .term-reason-box.selected { border-color: #f87171; background: rgba(239,68,68,0.05); }
+  </style>
+    <!-- PREMIUM UX LIBRARIES -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
+    <link rel="stylesheet" type="text/css" href="https://npmcdn.com/flatpickr/dist/themes/dark.css">
+    <style>
+      .dataTables_wrapper { border:1px solid rgba(255,255,255,0.05); padding:10px; border-radius:12px; background:var(--bg-card); color:var(--text-primary); }
+      .dataTables_wrapper .dataTables_length, .dataTables_wrapper .dataTables_filter, .dataTables_wrapper .dataTables_info, .dataTables_wrapper .dataTables_processing, .dataTables_wrapper .dataTables_paginate { color: var(--text-primary); margin-bottom:10px; }
+      table.dataTable tbody tr { background-color: transparent !important; }
+      .swal2-popup { font-family: 'Inter', sans-serif !important; border: 1px solid rgba(99,102,241,0.3) !important; border-radius: 16px !important; }
+      .flatpickr-calendar { box-shadow: 0 10px 40px rgba(0,0,0,0.8) !important; border: 1px solid var(--primary-light) !important; }
+    </style>
+</head>
+<body class="app-body">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo-icon"><i class="fas fa-fingerprint"></i></div>
+      <div>
+        <div class="sidebar-title">EmpTrack</div>
+        <div class="sidebar-subtitle">Admin Portal</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav" id="sidebarNav"></nav>
+    <div class="sidebar-user" id="sidebarUser">
+      <div class="user-avatar" id="sidebarAvatar"></div>
+      <div class="user-info">
+        <div class="user-name" id="sidebarName">Loading...</div>
+        <div class="user-role" id="sidebarRole"></div>
+      </div>
+      <span class="role-badge" id="sidebarRoleBadge"></span>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="topbar-btn" id="mobileMenuBtn" style="display:none;" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+        <div>
+          <div class="page-title">Employee Administration</div>
+          <div class="breadcrumb">Home / Admin / Employees</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="session-timer" id="sessionTimer"><i class="fas fa-clock"></i><span>Session: <span id="sessionTimerDisplay">30:00</span></span></div>
+        <div class="topbar-user" onclick="window.location.href='profile.html'">
+          <div class="topbar-avatar" id="topbarAvatar"></div>
+          <span class="topbar-username" id="topbarName"></span>
+          <i class="fas fa-chevron-down" style="font-size:0.7rem;color:var(--text-muted);"></i>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <div class="page-tabs" style="margin-bottom: 24px;">
+        <button class="page-tab active" onclick="switchTab('directory', this)">Directory & Search</button>
+        <button class="page-tab" onclick="switchTab('onboarding', this)">Onboarding & Import</button>
+        <button class="page-tab" onclick="switchTab('departments', this)">Departments & Roles</button>
+      </div>
+
+      <div id="alertContainer" style="display:none;margin-bottom:16px;"></div>
+
+      <!-- TAB: Directory -->
+      <div id="tab-directory" class="tab-pane active">
+        <div class="admin-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-bottom:20px;">
+            <div>
+              <div class="card-title">Employee Directory</div>
+              <div class="card-subtitle">Manage organization's active & inactive workforce</div>
+            </div>
+            <div style="display:flex;gap:12px;">
+              <div class="input-wrapper" style="width:250px;">
+                <i class="fas fa-search input-icon" style="left:12px;"></i>
+                <input type="text" class="form-input" id="searchEmp" placeholder="Search by name, ID, or email..." style="padding:8px 12px 8px 36px;font-size:0.85rem;" onkeyup="filterDirectory()">
+              </div>
+              <select class="form-input form-select no-icon" id="filterDept" style="width:160px;padding:8px 14px;font-size:0.85rem;" onchange="filterDirectory()">
+                <option value="">All Departments</option>
+                <!-- JS populated -->
+              </select>
+            </div>
+          </div>
+          
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Profile</th>
+                  <th>EMP ID</th>
+                  <th>Department / Role</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="directoryTableBody">
+                <!-- JS rendered -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: Onboarding & Bulk Import -->
+      <div id="tab-onboarding" class="tab-pane" style="display:none;">
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:24px;">
+          <!-- Quick add -->
+          <div class="admin-card">
+            <h3 style="margin-bottom:16px;font-size:1.1rem;"><i class="fas fa-user-plus" style="color:var(--primary);"></i> Single Onboarding</h3>
+            <form id="onboardForm">
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">First Name</label><input type="text" class="form-input no-icon" id="obFName" required></div>
+                <div class="form-group"><label class="form-label">Last Name</label><input type="text" class="form-input no-icon" id="obLName" required></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input no-icon" id="obEmail" required></div>
+                <div class="form-group"><label class="form-label">Joining Date</label><input type="date" class="form-input no-icon" id="obDate" required></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Department</label>
+                  <select class="form-input form-select" id="obDept" required></select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">System Role</label>
+                  <select class="form-input form-select" id="obRole" required>
+                    <option value="employee">Employee</option>
+                    <option value="manager">Manager</option>
+                    <option value="admin">Administrator</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Create Account & Trigger Invite</button>
+            </form>
+          </div>
+
+          <!-- Bulk -->
+          <div class="admin-card">
+            <h3 style="margin-bottom:16px;font-size:1.1rem;"><i class="fas fa-file-csv" style="color:var(--primary);"></i> Bulk Import (CSV/Excel)</h3>
+            <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:16px;">
+              Upload a spreadsheet to register multiple employees simultaneously. <a href="#" onclick="downloadTemplate()" style="color:var(--primary);">Download Template</a>
+            </p>
+            <div class="import-zone" id="importZone" onclick="document.getElementById('csvInput').click()">
+              <i class="fas fa-cloud-arrow-up" style="font-size:2.5rem;color:var(--primary);margin-bottom:12px;"></i>
+              <div style="font-weight:600;font-size:1rem;">Click or drag file to upload</div>
+              <div style="font-size:0.8rem;color:var(--text-muted);margin-top:6px;">Supported: .csv, .xlsx, .xls (Max 10MB)</div>
+              <input type="file" id="csvInput" style="display:none;" accept=".csv,.xlsx,.xls" onchange="handleBulkImport(event)">
+            </div>
+            
+            <div id="importStats" style="display:none;margin-top:16px;background:var(--bg-input);padding:12px;border-radius:var(--radius-md);">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div><i class="fas fa-check-circle" style="color:var(--success);"></i> Validated <span id="impValid">0</span> rows</div>
+                <button class="btn btn-sm btn-primary" onclick="confirmImport()">Execute Bulk Creation</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: Departments -->
+      <div id="tab-departments" class="tab-pane" style="display:none;">
+        <div class="admin-card">
+          <div style="display:flex;justify-content:space-between;margin-bottom:16px;">
+            <div>
+              <h3 style="font-size:1.1rem;">Department Structure</h3>
+              <p style="font-size:0.85rem;color:var(--text-muted);">Manage organizational units</p>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="addDept()"><i class="fas fa-plus"></i> Add Dept</button>
+          </div>
+          <table class="data-table">
+            <thead><tr><th>Department Name</th><th>Head of Dept</th><th>Headcount</th><th>Actions</th></tr></thead>
+            <tbody id="deptTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Offboarding / Termination Workflow Modal -->
+  <div class="modal" id="termModal">
+    <div class="modal-content" style="max-width:550px;">
+      <div class="modal-header">
+        <h3 class="modal-title" style="color:#f87171;"><i class="fas fa-user-minus"></i> Employee Termination Workflow</h3>
+        <button class="modal-close" onclick="closeModal('termModal')"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <div style="background:var(--bg-input);padding:16px;border-radius:var(--radius-md);display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+          <div class="user-avatar" id="termAvatar" style="width:40px;height:40px;"></div>
+          <div>
+            <div id="termName" style="font-weight:700;"></div>
+            <div id="termRole" style="font-size:0.8rem;color:var(--text-muted);"></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Effective Date of Exit</label>
+          <input type="date" class="form-input no-icon" id="termDate" required>
+        </div>
+
+        <label class="form-label">Reason Classification</label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
+          <div class="term-reason-box" onclick="selectTermReason('Resignation', this)"><strong>Resignation</strong><div style="font-size:0.75rem;color:var(--text-muted);">Voluntary exit by employee</div></div>
+          <div class="term-reason-box" onclick="selectTermReason('Termination', this)"><strong>Termination</strong><div style="font-size:0.75rem;color:var(--text-muted);">Involuntary termination (Performance/Disciplinary)</div></div>
+          <div class="term-reason-box" onclick="selectTermReason('Layoff', this)"><strong>Layoff</strong><div style="font-size:0.75rem;color:var(--text-muted);">Company restructuring/redundancy</div></div>
+          <div class="term-reason-box" onclick="selectTermReason('Contract Ended', this)"><strong>Contract Ended</strong><div style="font-size:0.75rem;color:var(--text-muted);">Natural end of fixed-term</div></div>
+        </div>
+        <input type="hidden" id="termReasonVal" value="">
+
+        <div class="form-group">
+          <label class="form-label">Additional Audit Notes</label>
+          <textarea class="form-input no-icon" id="termNotes" rows="2" placeholder="Record handover details, equipment return status..."></textarea>
+        </div>
+        
+        <div style="padding:12px;background:rgba(245,158,11,0.1);border-left:3px solid #fbbf24;font-size:0.8rem;color:var(--text-secondary);margin-bottom:20px;">
+          <i class="fas fa-triangle-exclamation" style="color:#fbbf24;"></i> Executing this workflow will immediately revoke system access and lock their profile. This action is auditable.
+        </div>
+
+        <button class="btn btn-primary" style="width:100%;background:#ef4444;border-color:#ef4444;" onclick="executeTermination()"><i class="fas fa-lock"></i> Execute Offboarding</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/employees.js"></script>
+</body>
+</html>
+

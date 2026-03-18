@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manager Reports – EmpTrack</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- HTML to PDF utility for "Export to PDF" functionally simulated via blobs or third party libs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    .report-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 24px; }
+    .export-btns { display: flex; gap: 8px; margin-bottom: 16px; justify-content: flex-end; }
+    .filter-bar { display: flex; gap: 16px; margin-bottom: 20px; align-items: flex-end; background: rgba(255,255,255,0.02); padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--border); }
+  </style>
+    <!-- PREMIUM UX LIBRARIES -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
+    <link rel="stylesheet" type="text/css" href="https://npmcdn.com/flatpickr/dist/themes/dark.css">
+    <style>
+      .dataTables_wrapper { border:1px solid rgba(255,255,255,0.05); padding:10px; border-radius:12px; background:var(--bg-card); color:var(--text-primary); }
+      .dataTables_wrapper .dataTables_length, .dataTables_wrapper .dataTables_filter, .dataTables_wrapper .dataTables_info, .dataTables_wrapper .dataTables_processing, .dataTables_wrapper .dataTables_paginate { color: var(--text-primary); margin-bottom:10px; }
+      table.dataTable tbody tr { background-color: transparent !important; }
+      .swal2-popup { font-family: 'Inter', sans-serif !important; border: 1px solid rgba(99,102,241,0.3) !important; border-radius: 16px !important; }
+      .flatpickr-calendar { box-shadow: 0 10px 40px rgba(0,0,0,0.8) !important; border: 1px solid var(--primary-light) !important; }
+    </style>
+</head>
+<body class="app-body">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo-icon"><i class="fas fa-fingerprint"></i></div>
+      <div>
+        <div class="sidebar-title">EmpTrack</div>
+        <div class="sidebar-subtitle">Manager Portal</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav" id="sidebarNav"></nav>
+    <div class="sidebar-user" id="sidebarUser">
+      <div class="user-avatar" id="sidebarAvatar"></div>
+      <div class="user-info">
+        <div class="user-name" id="sidebarName">Loading...</div>
+        <div class="user-role" id="sidebarRole"></div>
+      </div>
+      <span class="role-badge" id="sidebarRoleBadge"></span>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="topbar-btn" id="mobileMenuBtn" style="display:none;" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+        <div>
+          <div class="page-title">Manager Reports & Analytics</div>
+          <div class="breadcrumb">Home / Reports</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="session-timer" id="sessionTimer"><i class="fas fa-clock"></i><span>Session: <span id="sessionTimerDisplay">30:00</span></span></div>
+        <div class="topbar-user" onclick="window.location.href='profile.html'">
+          <div class="topbar-avatar" id="topbarAvatar"></div>
+          <span class="topbar-username" id="topbarName"></span>
+          <i class="fas fa-chevron-down" style="font-size:0.7rem;color:var(--text-muted);"></i>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <div class="page-tabs" style="margin-bottom: 24px;">
+        <button class="page-tab active" onclick="switchTab('att')">Team Attendance Register</button>
+        <button class="page-tab" onclick="switchTab('leave')">Leave Statements</button>
+        <button class="page-tab" onclick="switchTab('mis')">Monthly MIS / Trends</button>
+      </div>
+
+      <!-- TAB 1: Attendance -->
+      <div id="tab-att" class="tab-pane active">
+        <div class="report-card">
+          <h3 style="font-size:1.1rem; margin-bottom:16px;">Team Attendance Export Grid</h3>
+          <div class="filter-bar">
+            <div class="form-group" style="margin:0; flex:1;">
+              <label class="form-label">Date Range Start</label>
+              <input type="date" class="form-input no-icon" id="attStart" value="2026-03-01">
+            </div>
+            <div class="form-group" style="margin:0; flex:1;">
+              <label class="form-label">Date Range End</label>
+              <input type="date" class="form-input no-icon" id="attEnd" value="2026-03-31">
+            </div>
+            <div class="form-group" style="margin:0; flex:1;">
+              <label class="form-label">Employee ID Filters</label>
+              <select class="form-input form-select" id="attEmpFilter">
+                 <option value="All">All Team Members</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" onclick="generateAttReport()"><i class="fas fa-sync"></i> Refresh Grid</button>
+          </div>
+          
+          <div class="export-btns">
+             <button class="btn btn-sm btn-outline" style="border-color:#10b981;color:#10b981;" onclick="exportTableToCSV('attTable', 'Team_Attendance.csv')"><i class="fas fa-file-csv"></i> Export CSV</button>
+             <button class="btn btn-sm btn-outline" style="border-color:#ef4444;color:#ef4444;" onclick="exportPDF('attTableWrapper', 'Team_Attendance.pdf')"><i class="fas fa-file-pdf"></i> Export PDF</button>
+          </div>
+          
+          <div class="table-wrapper" id="attTableWrapper">
+            <table class="data-table" id="attTable">
+              <thead>
+                <tr><th>Emp ID</th><th>Name</th><th>Date</th><th>Check In</th><th>Check Out</th><th>Hours</th><th>Status</th></tr>
+              </thead>
+              <tbody id="attTableBody">
+                 <!-- JS Generates Mock -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      
+      <!-- TAB 2: Leaves -->
+      <div id="tab-leave" class="tab-pane" style="display:none;">
+        <div class="report-card">
+           <h3 style="font-size:1.1rem; margin-bottom:16px;">Leave Statement Registry</h3>
+           <div class="export-btns">
+             <button class="btn btn-sm btn-outline" style="border-color:#10b981;color:#10b981;" onclick="exportTableToCSV('leaveTable', 'Leave_Statement.csv')"><i class="fas fa-file-csv"></i> Export CSV</button>
+           </div>
+           
+           <div class="table-wrapper">
+             <table class="data-table" id="leaveTable">
+               <thead>
+                 <tr><th>Req ID</th><th>Employee</th><th>Type</th><th>Start</th><th>End</th><th>Duration</th><th>Applied On</th><th>Status</th></tr>
+               </thead>
+               <tbody id="leaveTableBody">
+                  <!-- JS Parses emptrack_global_leaves -->
+               </tbody>
+             </table>
+           </div>
+        </div>
+      </div>
+      
+      <!-- TAB 3: Monthly MIS -->
+      <div id="tab-mis" class="tab-pane" style="display:none;">
+        <div class="report-card">
+           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+             <h3 style="font-size:1.1rem;">Management Information System (MIS)</h3>
+             <button class="btn btn-sm btn-outline" onclick="window.print()"><i class="fas fa-print"></i> Print Document</button>
+           </div>
+           
+           <div style="display:grid; grid-template-columns: 1fr 1fr; gap:24px;">
+             <div>
+               <h4 style="margin-bottom:12px;font-size:0.9rem;color:var(--text-secondary);">Absenteeism Rate (Last 6 Months)</h4>
+               <canvas id="absentChart"></canvas>
+             </div>
+             <div>
+               <h4 style="margin-bottom:12px;font-size:0.9rem;color:var(--text-secondary);">Leave Category Breakdown</h4>
+               <canvas id="leaveCatChart"></canvas>
+             </div>
+           </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>
+

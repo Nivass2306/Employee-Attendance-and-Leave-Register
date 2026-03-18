@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leave Configurations – EmpTrack Admin</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .admin-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 24px; }
+    
+    .policy-box {
+      border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; margin-bottom: 16px;
+      background: var(--bg-input); transition: 0.2s;
+    }
+    .policy-box:hover { border-color: var(--primary-light); }
+    .pb-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .pb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; align-items: end; }
+    
+    .holiday-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px; border-bottom: 1px solid var(--border);
+    }
+    .holiday-row:last-child { border-bottom: none; }
+  </style>
+    <!-- PREMIUM UX LIBRARIES -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
+    <link rel="stylesheet" type="text/css" href="https://npmcdn.com/flatpickr/dist/themes/dark.css">
+    <style>
+      .dataTables_wrapper { border:1px solid rgba(255,255,255,0.05); padding:10px; border-radius:12px; background:var(--bg-card); color:var(--text-primary); }
+      .dataTables_wrapper .dataTables_length, .dataTables_wrapper .dataTables_filter, .dataTables_wrapper .dataTables_info, .dataTables_wrapper .dataTables_processing, .dataTables_wrapper .dataTables_paginate { color: var(--text-primary); margin-bottom:10px; }
+      table.dataTable tbody tr { background-color: transparent !important; }
+      .swal2-popup { font-family: 'Inter', sans-serif !important; border: 1px solid rgba(99,102,241,0.3) !important; border-radius: 16px !important; }
+      .flatpickr-calendar { box-shadow: 0 10px 40px rgba(0,0,0,0.8) !important; border: 1px solid var(--primary-light) !important; }
+    </style>
+</head>
+<body class="app-body">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo-icon"><i class="fas fa-fingerprint"></i></div>
+      <div>
+        <div class="sidebar-title">EmpTrack</div>
+        <div class="sidebar-subtitle">Admin Portal</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav" id="sidebarNav"></nav>
+    <div class="sidebar-user" id="sidebarUser">
+      <div class="user-avatar" id="sidebarAvatar"></div>
+      <div class="user-info">
+        <div class="user-name" id="sidebarName">Loading...</div>
+        <div class="user-role" id="sidebarRole"></div>
+      </div>
+      <span class="role-badge" id="sidebarRoleBadge"></span>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="topbar-btn" id="mobileMenuBtn" style="display:none;" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+        <div>
+          <div class="page-title">Leave Administration</div>
+          <div class="breadcrumb">Home / Admin / Leaves Manager</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="session-timer" id="sessionTimer"><i class="fas fa-clock"></i><span>Session: <span id="sessionTimerDisplay">30:00</span></span></div>
+        <div class="topbar-user" onclick="window.location.href='profile.html'">
+          <div class="topbar-avatar" id="topbarAvatar"></div>
+          <span class="topbar-username" id="topbarName"></span>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <div class="page-tabs" style="margin-bottom: 24px;">
+        <button class="page-tab active" onclick="switchTab('policies', this)">Leave Policies</button>
+        <button class="page-tab" onclick="switchTab('holidays', this)">Company Holidays</button>
+        <button class="page-tab" onclick="switchTab('fiscal', this)">Fiscal Rules & Accrual</button>
+      </div>
+
+      <div id="alertContainer" style="display:none;margin-bottom:16px;"></div>
+
+      <!-- TAB: Policies -->
+      <div id="tab-policies" class="tab-pane active">
+        <div class="admin-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+            <div>
+              <h3 style="font-size:1.1rem;">Active Leave Types</h3>
+              <p style="font-size:0.85rem;color:var(--text-muted);">Configure allocations, notice periods, and attachment thresholds.</p>
+            </div>
+            <button class="btn btn-sm btn-outline"><i class="fas fa-plus"></i> Add Leave Type</button>
+          </div>
+          
+          <form id="policiesForm">
+            <!-- JS populated with policy-box items -->
+          </form>
+          <button class="btn btn-primary" onclick="savePolicies()"><i class="fas fa-save"></i> Save Global Policies</button>
+        </div>
+      </div>
+
+      <!-- TAB: Holidays -->
+      <div id="tab-holidays" class="tab-pane" style="display:none;">
+        <div class="admin-card">
+          <h3 style="font-size:1.1rem;">Holiday Calendar Management</h3>
+          <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:20px;">These dates are excluded from working day calculations and SLAs.</p>
+          
+          <div style="display:grid;grid-template-columns:1fr 300px;gap:24px;">
+            <div style="border:1px solid var(--border);border-radius:var(--radius-md);background:var(--bg-input);">
+               <div style="padding:12px;border-bottom:1px solid var(--border);font-weight:600;display:flex;justify-content:space-between;">
+                 <span>Registered Holidays</span>
+               </div>
+               <div id="holidayListContainer">
+                 <!-- JS populated list -->
+               </div>
+            </div>
+            
+            <div style="background:var(--bg-card);border:1px dashed var(--border);padding:16px;border-radius:var(--radius-md);">
+              <h4 style="margin-bottom:12px;"><i class="fas fa-calendar-plus" style="color:var(--primary);"></i> Add Holiday</h4>
+              <div class="form-group">
+                <label class="form-label">Holiday Name</label>
+                <input type="text" class="form-input no-icon" id="newHolName" placeholder="e.g. Diwali, Independence Day">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Date</label>
+                <input type="date" class="form-input no-icon" id="newHolDate">
+              </div>
+              <button class="btn btn-sm btn-outline" style="width:100%;margin-top:8px;" onclick="addHoliday()"><i class="fas fa-plus"></i> Add to List</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: Fiscal Rules -->
+      <div id="tab-fiscal" class="tab-pane" style="display:none;">
+        <div class="admin-card">
+          <h3 style="font-size:1.1rem;margin-bottom:20px;">Fiscal Year & Accrual Matrix</h3>
+          
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+            <div>
+              <div class="form-group">
+                <label class="form-label">Calculation Year Period</label>
+                <select class="form-input form-select" id="fyPeriod">
+                  <option value="calendar">Calendar Year (Jan 1 - Dec 31)</option>
+                  <option value="financial_uk">Financial Year (Apr 1 - Mar 31)</option>
+                  <option value="financial_us">US Fiscal (Oct 1 - Sep 30)</option>
+                </select>
+                <div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;">Determines when leave balances reset.</div>
+              </div>
+              
+              <div class="form-group" style="margin-top:20px;">
+                <label class="form-label">Balance Carry-Forward Target</label>
+                <select class="form-input form-select" id="cfTarget">
+                  <option value="none">No Carry-Forward (Wipe to Zero)</option>
+                  <option value="annual">Allow Annual Leave Rollover</option>
+                  <option value="all">Allow All Unpaid/Accrued Rollover</option>
+                </select>
+              </div>
+
+              <div class="form-group" id="cfMaxDiv">
+                <label class="form-label">Maximum Days to Carry-Forward</label>
+                <input type="number" class="form-input no-icon" id="cfMax" value="5">
+              </div>
+            </div>
+            
+            <div style="background:var(--bg-input);padding:20px;border-radius:var(--radius-md);border:1px solid var(--border);">
+              <h4 style="margin-bottom:12px;color:var(--text-primary);">Prorated Accrual Engine</h4>
+              <p style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:16px;line-height:1.5;">Configure whether employees receive their total annual leave allotment immediately on Jan 1st, or accrue fractions of it per pay period (month).</p>
+              
+              <label style="display:flex;align-items:center;gap:8px;font-size:0.9rem;margin-bottom:12px;cursor:pointer;">
+                <input type="radio" name="accEngine" value="frontload" checked> Front-load all balances annually
+              </label>
+              <label style="display:flex;align-items:center;gap:8px;font-size:0.9rem;cursor:pointer;">
+                <input type="radio" name="accEngine" value="accrual"> Monthly Accrual (Alloc / 12)
+              </label>
+            </div>
+          </div>
+          
+          <button class="btn btn-primary" style="margin-top:24px;" onclick="saveFiscalConfig()">Update Fiscal Rules</button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/admin-leaves.js"></script>
+</body>
+</html>
+

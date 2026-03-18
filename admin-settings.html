@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Settings – EmpTrack Admin</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .admin-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 24px; }
+    .settings-grid { display: grid; grid-template-columns: 250px 1fr; gap: 32px; }
+    .settings-nav { display: flex; flex-direction: column; gap: 8px; }
+    
+    .sn-item {
+      padding: 12px 16px; border-radius: var(--radius-md); font-weight: 500; font-size: 0.95rem;
+      color: var(--text-secondary); cursor: pointer; transition: 0.2s;
+      display: flex; align-items: center; gap: 12px; border-left: 3px solid transparent;
+    }
+    .sn-item:hover { background: rgba(255,255,255,0.03); color: var(--text-primary); }
+    .sn-item.active { background: rgba(99,102,241,0.1); color: var(--primary); border-left-color: var(--primary); }
+    
+    .setting-row { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border); }
+    .setting-row:last-child { border-bottom: none; }
+    
+    /* Toggle Switch */
+    .switch { position: relative; display: inline-block; width: 44px; height: 24px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(255,255,255,0.1); transition: .4s; border-radius: 34px; border: 1px solid var(--border); }
+    .slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 3px; bottom: 3px; background-color: var(--text-muted); transition: .4s; border-radius: 50%; }
+    input:checked + .slider { background-color: var(--primary); border-color: var(--primary); }
+    input:checked + .slider:before { transform: translateX(20px); background-color: white; }
+    
+    .audit-log-item { padding: 12px; border-bottom: 1px solid var(--border); font-size: 0.85rem; display: flex; justify-content: space-between; }
+    .audit-log-item:last-child { border-bottom: none; }
+  </style>
+    <!-- PREMIUM UX LIBRARIES -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
+    <link rel="stylesheet" type="text/css" href="https://npmcdn.com/flatpickr/dist/themes/dark.css">
+    <style>
+      .dataTables_wrapper { border:1px solid rgba(255,255,255,0.05); padding:10px; border-radius:12px; background:var(--bg-card); color:var(--text-primary); }
+      .dataTables_wrapper .dataTables_length, .dataTables_wrapper .dataTables_filter, .dataTables_wrapper .dataTables_info, .dataTables_wrapper .dataTables_processing, .dataTables_wrapper .dataTables_paginate { color: var(--text-primary); margin-bottom:10px; }
+      table.dataTable tbody tr { background-color: transparent !important; }
+      .swal2-popup { font-family: 'Inter', sans-serif !important; border: 1px solid rgba(99,102,241,0.3) !important; border-radius: 16px !important; }
+      .flatpickr-calendar { box-shadow: 0 10px 40px rgba(0,0,0,0.8) !important; border: 1px solid var(--primary-light) !important; }
+    </style>
+</head>
+<body class="app-body">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo-icon"><i class="fas fa-fingerprint"></i></div>
+      <div>
+        <div class="sidebar-title">EmpTrack</div>
+        <div class="sidebar-subtitle">Admin Portal</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav" id="sidebarNav"></nav>
+    <div class="sidebar-user" id="sidebarUser">
+      <div class="user-avatar" id="sidebarAvatar"></div>
+      <div class="user-info">
+        <div class="user-name" id="sidebarName">Loading...</div>
+        <div class="user-role" id="sidebarRole"></div>
+      </div>
+      <span class="role-badge" id="sidebarRoleBadge"></span>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="topbar-btn" id="mobileMenuBtn" style="display:none;" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+        <div>
+          <div class="page-title">System Configuration</div>
+          <div class="breadcrumb">Home / Admin / Settings</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="session-timer" id="sessionTimer"><i class="fas fa-clock"></i><span>Session: <span id="sessionTimerDisplay">30:00</span></span></div>
+        <div class="topbar-user" onclick="window.location.href='profile.html'">
+          <div class="topbar-avatar" id="topbarAvatar"></div>
+          <span class="topbar-username" id="topbarName"></span>
+          <i class="fas fa-chevron-down" style="font-size:0.7rem;color:var(--text-muted);"></i>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <div id="alertContainer" style="display:none;margin-bottom:16px;"></div>
+
+      <div class="settings-grid">
+        <!-- Navigation Menu -->
+        <div class="admin-card" style="padding:16px;">
+          <div class="settings-nav">
+            <div class="sn-item active" onclick="switchSettingTab('attendance', this)"><i class="fas fa-clock"></i> Attendance Rules</div>
+            <div class="sn-item" onclick="switchSettingTab('workflow', this)"><i class="fas fa-sitemap"></i> Approval Hierarchy</div>
+            <div class="sn-item" onclick="switchSettingTab('notifications', this)"><i class="fas fa-bell"></i> Notifications & Email</div>
+            <div class="sn-item" onclick="switchSettingTab('security', this)"><i class="fas fa-shield-halved"></i> Security & Audit Log</div>
+            <div class="sn-item" onclick="switchSettingTab('backup', this)"><i class="fas fa-database"></i> Backup & Restore</div>
+          </div>
+        </div>
+
+        <!-- Settings Panels -->
+        <div>
+          <!-- Attendance Rules -->
+          <div id="tab-attendance" class="admin-card tab-pane">
+            <h3 style="margin-bottom:8px;">Attendance & Working Hours</h3>
+            <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:24px;">Configure standard timings, grace periods and weekend tracking algorithms.</p>
+            
+            <form id="attendanceSettingsForm">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Standard Office Start Time</label>
+                  <input type="time" class="form-input no-icon" id="setStartTime" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Standard Office End Time</label>
+                  <input type="time" class="form-input no-icon" id="setEndTime" required>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Late Arrival Grace Period (Minutes)</label>
+                  <input type="number" class="form-input no-icon" id="setGracePeriod" min="0" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Half-Day Cutoff Time</label>
+                  <input type="time" class="form-input no-icon" id="setHalfDay" required>
+                </div>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <div style="font-weight:600;">Standard Weekends</div>
+                  <div style="font-size:0.8rem;color:var(--text-muted);">Determines days excluded from leave calculation and SLA timers</div>
+                </div>
+                <div style="display:flex;gap:8px;">
+                  <label><input type="checkbox" id="wkSat" checked> Sat</label>
+                  <label><input type="checkbox" id="wkSun" checked> Sun</label>
+                </div>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <div style="font-weight:600;">IP Tracking & Geofencing</div>
+                  <div style="font-size:0.8rem;color:var(--text-muted);">Require location tracking for Web Checkins</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="setGeo" checked>
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <button type="button" class="btn btn-primary" style="margin-top:20px;" onclick="saveConfig('attendance')">Save Configurations</button>
+            </form>
+          </div>
+
+          <!-- Approval Hierarchy -->
+          <div id="tab-workflow" class="admin-card tab-pane" style="display:none;">
+            <h3 style="margin-bottom:8px;">Approval Hierarchy Matrix</h3>
+            <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:24px;">Configure the multi-level workflow routing paths.</p>
+
+            <div class="setting-row">
+              <div>
+                <div style="font-weight:600;">L1 Auto-Approvals</div>
+                <div style="font-size:0.8rem;color:var(--text-muted);">Allow managers to final-approve requests shorter than</div>
+              </div>
+              <select class="form-input form-select" id="setL1Days" style="width:120px;padding:6px;margin:0;">
+                <option value="3">3 Days</option>
+                <option value="5" selected>5 Days</option>
+                <option value="7">7 Days</option>
+              </select>
+            </div>
+            
+            <div class="setting-row">
+              <div>
+                <div style="font-weight:600;">Auto-Escalation SLA</div>
+                <div style="font-size:0.8rem;color:var(--text-muted);">Automatically escalate pending L1 requests to L2 (HR) after:</div>
+              </div>
+              <select class="form-input form-select" id="setSlaHrs" style="width:120px;padding:6px;margin:0;">
+                <option value="24">24 Hours</option>
+                <option value="48" selected>48 Hours</option>
+                <option value="72">72 Hours</option>
+              </select>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div style="font-weight:600;">Skip L1 for Sick Leave Data</div>
+                <div style="font-size:0.8rem;color:var(--text-muted);">Route medical certificate uploads directly to HR Admin</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="setSickSkip" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <button type="button" class="btn btn-primary" style="margin-top:20px;" onclick="saveConfig('workflow')">Update Matrix</button>
+          </div>
+
+          <!-- Notifications & Email -->
+          <div id="tab-notifications" class="admin-card tab-pane" style="display:none;">
+            <h3 style="margin-bottom:8px;">Notifications & Email Templates</h3>
+            <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:24px;">Toggle system alerts and modify SMTP notification layouts.</p>
+
+            <div class="setting-row">
+              <div>
+                <div style="font-weight:600;">In-App Push Notifications</div>
+                <div style="font-size:0.8rem;color:var(--text-muted);">Show toast messages for approved/rejected states</div>
+              </div>
+              <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <div style="font-weight:600;">Weekly Digest Reports</div>
+                <div style="font-size:0.8rem;color:var(--text-muted);">Send managers a Monday morning summary of team leaves</div>
+              </div>
+              <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+            </div>
+
+            <h4 style="margin-top:24px;margin-bottom:12px;">Active Email Templates</h4>
+            <table class="data-table" style="font-size:0.85rem;">
+              <thead><tr><th>Template Trigger</th><th>Subject Line</th><th>Action</th></tr></thead>
+              <tbody>
+                <tr><td>Leave Request Submitted</td><td>[EmpTrack] New Leave Request from {{name}}</td><td><button class="btn btn-sm btn-outline">Edit</button></td></tr>
+                <tr><td>Leave Request Approved</td><td>[EmpTrack] Leave Approved: {{duration}}</td><td><button class="btn btn-sm btn-outline">Edit</button></td></tr>
+                <tr><td>SLA Escalation Warning</td><td>[EmpTrack] URGENT: Pending Request Auto-Escalated</td><td><button class="btn btn-sm btn-outline">Edit</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Security & Audit Log -->
+          <div id="tab-security" class="admin-card tab-pane" style="display:none;">
+            <h3 style="margin-bottom:8px;">Security & Audit Logging</h3>
+            <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:24px;">View chronological records of all system-level configuration changes.</p>
+            
+            <div class="setting-row">
+              <div>
+                <div style="font-weight:600;">Strict Input Validation</div>
+                <div style="font-size:0.8rem;color:var(--text-muted);">Enforce rigorous character limits and datatype structural checks</div>
+              </div>
+              <label class="switch"><input type="checkbox" checked disabled title="Mandatory Security Config"><span class="slider"></span></label>
+            </div>
+
+            <h4 style="margin-top:24px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;">
+              System Audit Trail
+              <button class="btn btn-sm btn-outline" style="font-size:0.75rem;" onclick="exportAuditLog()"><i class="fas fa-download"></i> CSV Export</button>
+            </h4>
+            <div id="auditLogContainer" style="max-height:300px;overflow-y:auto;background:var(--bg-input);border-radius:var(--radius-md);border:1px solid var(--border);">
+              <!-- JS Injected -->
+            </div>
+          </div>
+
+          <!-- Backup & Restore -->
+          <div id="tab-backup" class="admin-card tab-pane" style="display:none;">
+            <h3 style="margin-bottom:8px;">Database Backup & Restore</h3>
+            <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:24px;">Create local snapshots of entire database (Configurations, Users, Leaves) to a downloadable JSON file.</p>
+            
+            <div style="background:rgba(16,185,129,0.05);border:1px dashed #10b981;border-radius:var(--radius-md);padding:20px;text-align:center;margin-bottom:24px;">
+               <i class="fas fa-cloud-arrow-down" style="font-size:2rem;color:#10b981;margin-bottom:12px;"></i>
+               <div style="font-weight:600;margin-bottom:6px;">Create System Backup</div>
+               <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:16px;">Last Backup: <span id="lastBackupDate">Never</span></div>
+               <button class="btn btn-primary" style="background:#10b981;border-color:#10b981;" onclick="createBackup()">Generate Full Backup JSON</button>
+            </div>
+
+            <div style="background:var(--bg-input);border:1px solid var(--border);border-radius:var(--radius-md);padding:20px;">
+               <h4 style="margin-bottom:12px;color:#f87171;"><i class="fas fa-triangle-exclamation"></i> Restore Database Snapshot</h4>
+               <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:16px;">Uploading a backup file will overwrite <strong>ALL</strong> existing properties, histories, and configurations immediately. This action cannot be reversed.</p>
+               <input type="file" id="restoreFile" accept=".json" style="font-size:0.85rem;margin-bottom:12px;color:var(--text-secondary);">
+               <div><button class="btn btn-sm btn-outline" style="border-color:#f87171;color:#f87171;" onclick="executeRestore()">Overwrite Database</button></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/admin-settings.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,36 @@
+{
+  "name": "emptrack-frontend",
+  "version": "1.0.0",
+  "description": "Employee Attendance and Leave Register website",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest",
+    "test:coverage": "jest --coverage",
+    "test:watch": "jest --watch"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0"
+  },
+  "jest": {
+    "testEnvironment": "jsdom",
+    "setupFiles": [
+      "<rootDir>/tests/setup.js"
+    ],
+    "verbose": true,
+    "collectCoverageFrom": [
+      "js/**/*.js",
+      "!js/pwa.js",
+      "!js/dashboard.js"
+    ]
+  },
+  "dependencies": {
+    "datatables.net-dt": "^2.3.7",
+    "flatpickr": "^4.6.13",
+    "gsap": "^3.14.2",
+    "sweetalert2": "^11.26.23"
+  }
+}

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login – EmpTrack</title>
+  <meta name="description" content="Sign in to EmpTrack Employee Attendance & Leave Register system." />
+  <link rel="stylesheet" href="css/main.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <!-- PREMIUM UX LIBRARIES -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
+    <link rel="stylesheet" type="text/css" href="https://npmcdn.com/flatpickr/dist/themes/dark.css">
+    <style>
+      .dataTables_wrapper { border:1px solid rgba(255,255,255,0.05); padding:10px; border-radius:12px; background:var(--bg-card); color:var(--text-primary); }
+      .dataTables_wrapper .dataTables_length, .dataTables_wrapper .dataTables_filter, .dataTables_wrapper .dataTables_info, .dataTables_wrapper .dataTables_processing, .dataTables_wrapper .dataTables_paginate { color: var(--text-primary); margin-bottom:10px; }
+      table.dataTable tbody tr { background-color: transparent !important; }
+      .swal2-popup { font-family: 'Inter', sans-serif !important; border: 1px solid rgba(99,102,241,0.3) !important; border-radius: 16px !important; }
+      .flatpickr-calendar { box-shadow: 0 10px 40px rgba(0,0,0,0.8) !important; border: 1px solid var(--primary-light) !important; }
+    </style>
+</head>
+<body class="auth-body">
+  <div class="auth-bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="auth-container">
+    <!-- Logo -->
+    <div class="auth-logo" style="justify-content:center;margin-bottom:32px;animation:fadeInUp 0.5s ease both;">
+      <div class="auth-logo-icon"><i class="fas fa-fingerprint"></i></div>
+      <span>EmpTrack</span>
+    </div>
+
+    <!-- Login Card -->
+    <div class="auth-card" id="loginCard">
+      <div class="auth-header">
+        <h2>Welcome back</h2>
+        <p>Sign in to your employee portal</p>
+      </div>
+
+      <!-- Alert container -->
+      <div id="loginAlert" style="display:none;"></div>
+
+      <form id="loginForm" novalidate>
+        <!-- Email / Employee ID -->
+        <div class="form-group">
+          <label class="form-label" for="loginIdentifier">Email or Employee ID</label>
+          <div class="input-wrapper">
+            <input type="text" id="loginIdentifier" class="form-input" placeholder="john@company.com or EMP001" autocomplete="username" />
+            <i class="fas fa-user input-icon"></i>
+          </div>
+          <div class="field-error" id="errIdentifier">Please enter your email or employee ID.</div>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label class="form-label" for="loginPassword" style="display:flex;justify-content:space-between;">
+            <span>Password</span>
+            <a href="forgot-password.html" style="color:var(--text-accent);font-size:0.82rem;font-weight:500;">Forgot password?</a>
+          </label>
+          <div class="input-wrapper">
+            <input type="password" id="loginPassword" class="form-input has-toggle" placeholder="Enter your password" autocomplete="current-password" />
+            <i class="fas fa-lock input-icon"></i>
+            <button type="button" class="password-toggle" id="toggleLoginPwd" aria-label="Show/hide password">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+          <div class="field-error" id="errPassword">Please enter your password.</div>
+        </div>
+
+        <!-- Remember Me -->
+        <div class="form-group" style="display:flex;align-items:center;justify-content:space-between;">
+          <label class="check-group" for="rememberMe">
+            <input type="checkbox" id="rememberMe" class="custom-check" />
+            <span class="check-label">Remember me for 30 days</span>
+          </label>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn btn-primary" id="loginBtn">
+          <i class="fas fa-sign-in-alt"></i>
+          Sign In
+        </button>
+      </form>
+
+      <div class="form-divider"><span>Demo credentials</span></div>
+      <div id="demoCredentials" style="background:var(--bg-input);border:1px solid var(--border);border-radius:var(--radius-md);padding:14px 16px;">
+        <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;">Quick Login</div>
+        <div style="display:grid;gap:8px;">
+          <button class="btn btn-outline btn-sm" onclick="fillDemo('admin')" type="button">
+            <i class="fas fa-user-shield"></i> HR Admin (admin@emptrack.com)
+          </button>
+          <button class="btn btn-outline btn-sm" onclick="fillDemo('manager')" type="button">
+            <i class="fas fa-user-tie"></i> Manager (manager@emptrack.com)
+          </button>
+          <button class="btn btn-outline btn-sm" onclick="fillDemo('employee')" type="button">
+            <i class="fas fa-user"></i> Employee (emp@emptrack.com)
+          </button>
+        </div>
+      </div>
+
+      <div class="form-footer">
+        Don't have an account? <a href="register.html">Create account</a>
+      </div>
+    </div>
+
+    <!-- MFA Card (hidden by default) -->
+    <div class="auth-card" id="mfaCard" style="display:none;">
+      <div class="auth-header">
+        <h2><i class="fas fa-shield-halved" style="color:var(--primary-light);margin-right:8px;"></i>Two-Factor Authentication</h2>
+        <p>Enter the 6-digit code sent to your registered email/authenticator app.</p>
+      </div>
+      <div id="mfaAlert" style="display:none;"></div>
+      <div class="mfa-inputs">
+        <input type="text" class="mfa-input" maxlength="1" data-index="0" id="mfa0" />
+        <input type="text" class="mfa-input" maxlength="1" data-index="1" id="mfa1" />
+        <input type="text" class="mfa-input" maxlength="1" data-index="2" id="mfa2" />
+        <input type="text" class="mfa-input" maxlength="1" data-index="3" id="mfa3" />
+        <input type="text" class="mfa-input" maxlength="1" data-index="4" id="mfa4" />
+        <input type="text" class="mfa-input" maxlength="1" data-index="5" id="mfa5" />
+      </div>
+      <p style="font-size:0.82rem;color:var(--text-muted);text-align:center;margin-bottom:20px;">
+        Demo: enter any 6 digits (e.g., 123456). Resend code in <span id="mfaTimer" style="color:var(--text-accent);font-weight:600;">30s</span>
+      </p>
+      <button class="btn btn-primary" id="mfaVerifyBtn" onclick="verifyMFA()">
+        <i class="fas fa-check-shield"></i> Verify Code
+      </button>
+      <button class="btn btn-outline" style="width:100%;margin-top:10px;" onclick="showLogin()">
+        <i class="fas fa-arrow-left"></i> Back to Login
+      </button>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script>
+    // Demo credential filler
+    function fillDemo(role) {
+      const creds = {
+        admin: { id: 'admin@emptrack.com', pwd: 'Admin@123' },
+        manager: { id: 'manager@emptrack.com', pwd: 'Manager@123' },
+        employee: { id: 'emp@emptrack.com', pwd: 'Emp@123' }
+      };
+      document.getElementById('loginIdentifier').value = creds[role].id;
+      document.getElementById('loginPassword').value = creds[role].pwd;
+    }
+  </script>
+</body>
+</html>
+

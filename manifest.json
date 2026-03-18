@@ -1,0 +1,22 @@
+{
+  "name": "EmpTrack - Employee Register",
+  "short_name": "EmpTrack",
+  "description": "Comprehensive Employee Attendance and Leave Register System.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#0f111a",
+  "theme_color": "#6366f1",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "assets/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

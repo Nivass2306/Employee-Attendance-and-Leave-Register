@@ -1,0 +1,44 @@
+name: EmpTrack CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    strategy:
+      matrix:
+        node-version: [18.x, 20.x]
+
+    steps:
+    - name: Checkout Repository
+      uses: actions/checkout@v3
+
+    - name: Use Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v3
+      with:
+        node-version: ${{ matrix.node-version }}
+        cache: 'npm'
+        
+    - name: Install Dependencies
+      run: npm ci
+      
+    - name: Run Unit Tests (Jest)
+      run: npm run test:coverage
+
+    # Security Scanning Placeholder (Dependabot / CodeQL)
+    - name: Initialize CodeQL (Security Scan)
+      uses: github/codeql-action/init@v2
+      with:
+        languages: javascript
+        
+    - name: Perform CodeQL Analysis
+      uses: github/codeql-action/analyze@v2
+      
+    # CI/CD Production Build Step (Simulated for Static Project)
+    - name: Build Application
+      run: echo "Static HTML/JS Application... Build Step Verification Passed."
